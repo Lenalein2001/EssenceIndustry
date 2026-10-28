@@ -20,4 +20,10 @@ The jar is written to `26.1.2/build/libs/`. Install Mystical Agriculture and Cuc
 
 Runtime migration aliases and conversion recipes preserve existing worlds. They are active compatibility code, not abandoned prototypes.
 
-MIT license; see [credits](CREDITS.md).
+## License and attribution
+
+Free to use, modify and share under [Apache License 2.0](LICENSE).
+Original creator: **Lena (Lenalein2001)**. Redistributed versions must preserve
+the relevant attribution in [NOTICE](NOTICE); modified files must identify
+their changes. See [credits](CREDITS.md) for third-party assets and dependencies.
+Earlier published MIT releases retain their original license files.

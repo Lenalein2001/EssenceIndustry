@@ -108,6 +108,7 @@ tasks.named('processResources', ProcessResources).configure {
 tasks.named('jar', Jar) {
     includeEmptyDirs = false
     from('../LICENSE') { into 'META-INF'; rename { 'LICENSE.txt' } }
+    from('../NOTICE') { into 'META-INF' }
     from('../CREDITS.md') { into 'META-INF' }
 }
 
