@@ -30,7 +30,7 @@ public final class ReactorScreen extends TextInputContainerScreen<ReactorMenu> {
   boolean main=menu.tab()==0;layer=Math.clamp(layer,0,menu.height()-1);for(int i=0;i<tabs.size();i++)tabs.get(i).active=menu.tab()!=i;
   for(var entry:controls.entrySet()){int id=entry.getKey();var button=entry.getValue();button.visible=(id==4||id>=30)?!main:main;
    button.active=true;if(id==0){button.setMessage(text(menu.enabled()?"stop":"start"));button.active=!menu.tripped()&&(menu.enabled()||menu.formed());}
-   if(id==5){button.setMessage(text(menu.activeCooling()?"steam_mode":"direct_mode"));button.active=menu.canSwitchMode();}
+   if(id==5){button.setMessage(text(menu.activeCooling()?"direct_mode":"steam_mode"));button.active=menu.canSwitchMode();}
    if(id==3)button.active=menu.tripped()&&menu.heatUnits()<=menu.heatCapacityUnits()*3/4;
    if(id==1)button.active=menu.rods()>0;if(id==2)button.active=menu.rods()<100;
    if(id>=30){int axis=(id-30)/2,value=axis==0?menu.width():axis==1?menu.depth():menu.height();button.active=!menu.enabled()&&(id%2==0?value>5:value<menu.maximum(axis));}
@@ -49,9 +49,12 @@ public final class ReactorScreen extends TextInputContainerScreen<ReactorMenu> {
    hover(g,mouseX,mouseY,12,48,88,61,text("fuel_help",fuelName(),exactMb(menu.fuelUnits()),exactMb(menu.fuelCapacityUnits())));
    var coreHelp=text("core_columns",fuelColumnCount(),menu.controlColumnCount()).copy().append(Component.literal("\n")).append(text("control_coverage_help")).append(Component.literal("\n")).append(menu.activeCooling()?text("fluid_ports_help",menu.water(),menu.waterInputPorts(),menu.steamOutputPorts()):text("direct_cooling_help"));
    if(menu.returnedWater()>0)coreHelp.append(Component.literal("\n")).append(text("retained_water_help",menu.returnedWater()));
+   if(menu.ventedSteam()>0)coreHelp.append(Component.literal("\n"+number(menu.ventedSteam())+" mB/t is venting. Drain the steam tank to recover that output."));
    hover(g,mouseX,mouseY,108,48,104,61,coreHelp);
    hover(g,mouseX,mouseY,220,48,88,61,text("waste_help",exactMb(menu.wasteUnits()),exactMb(menu.wasteCapacityUnits())));
-   hover(g,mouseX,mouseY,12,110,144,16,menu.activeCooling()?text("steam_help",menu.steam(),menu.fluidCapacity(),menu.water()):text("energy_help",String.format(Locale.ROOT,"%,d",menu.energy()),String.format(Locale.ROOT,"%,d",menu.energyCapacity())));
+   var outputHelp=menu.activeCooling()?text("steam_help",menu.steam(),menu.fluidCapacity(),menu.water()):text("energy_help",String.format(Locale.ROOT,"%,d",menu.energy()),String.format(Locale.ROOT,"%,d",menu.energyCapacity()));
+   if(menu.ventedSteam()>0)outputHelp=outputHelp.copy().append(Component.literal("\nSome steam is venting. Check the output line."));
+   hover(g,mouseX,mouseY,12,110,144,16,outputHelp);
    hover(g,mouseX,mouseY,164,110,144,16,text("heat_help",exactMb(menu.heatUnits()),exactMb(menu.heatCapacityUnits())));
   }else hover(g,mouseX,mouseY,12,118,148,28,menu.issue());
   hover(g,mouseX,mouseY,142,5,166,17,menu.formed()?statusText():statusText().copy().append(Component.literal("\n")).append(menu.issue()));
@@ -66,7 +69,8 @@ public final class ReactorScreen extends TextInputContainerScreen<ReactorMenu> {
   g.text(font,text("fuel"),18,53,TEXT,false);g.text(font,text("spent"),226,53,TEXT,false);
   meter(g,20,87,72,4,menu.fuelUnits(),menu.fuelCapacityUnits(),BLUE);meter(g,228,87,72,4,menu.wasteUnits(),menu.wasteCapacityUnits(),AMBER);
   label(g,Component.literal(volume(menu.fuelUnits())+" mB"),18,96,76,MUTED);label(g,Component.literal(volume(menu.wasteUnits())+" mB"),226,96,76,MUTED);
-  coreSchematic(g);label(g,Component.literal(number(menu.production())+(menu.activeCooling()?" mB/t":" FE/t")),114,98,92,TEXT);
+  long output=Math.max(0,menu.production()-menu.ventedSteam());
+  coreSchematic(g);label(g,Component.literal(number(output)+(menu.activeCooling()?" mB/t":" FE/t")),114,98,92,menu.ventedSteam()>0?AMBER:TEXT);
   g.text(font,text(menu.activeCooling()?"steam":"energy"),12,112,MUTED,false);right(g,number(menu.activeCooling()?menu.steam():menu.energy())+(menu.activeCooling()?" mB":" FE"),154,112,TEXT);meter(g,12,122,142,3,menu.activeCooling()?menu.steam():menu.energy(),menu.activeCooling()?menu.fluidCapacity():menu.energyCapacity(),BLUE);
   g.text(font,text("heat"),164,112,MUTED,false);right(g,percent(menu.heatUnits(),menu.heatCapacityUnits())+"%",308,112,statusColor()==RED?RED:TEXT);meter(g,164,122,144,3,menu.heatUnits(),menu.heatCapacityUnits(),menu.tripped()?RED:AMBER);
   label(g,text("rods",menu.rods()),200,133,82,TEXT);
@@ -96,8 +100,9 @@ public final class ReactorScreen extends TextInputContainerScreen<ReactorMenu> {
   label(g,text(layer==0?"base":layer==menu.height()-1?"roof":"walls"),262,133,25,MUTED);
  }
  private Component fuelName(){return text(menu.fuelId().isEmpty()?"fuel_empty":"fuel_"+menu.fuelId());}
- private Component statusText(){return text(menu.activeCooling()&&menu.status()==ReactorCore.Status.RUNNING?"status_running_steam":"status_"+menu.status().name().toLowerCase(Locale.ROOT));}
- private int statusColor(){return menu.tripped()?RED:menu.status()==ReactorCore.Status.RUNNING?BLUE:menu.status()==ReactorCore.Status.OFF?MUTED:AMBER;}
+ private Component statusText(){return menu.ventedSteam()>0&&!menu.tripped()?Component.literal("Steam venting")
+         :text(menu.activeCooling()&&menu.status()==ReactorCore.Status.RUNNING?"status_running_steam":"status_"+menu.status().name().toLowerCase(Locale.ROOT));}
+ private int statusColor(){return menu.tripped()?RED:menu.ventedSteam()>0?AMBER:menu.status()==ReactorCore.Status.RUNNING?BLUE:menu.status()==ReactorCore.Status.OFF?MUTED:AMBER;}
  private void label(GuiGraphicsExtractor g,Component value,int x,int y,int width,int color){String full=value.getString();String fitted=font.width(full)<=width?full:font.plainSubstrByWidth(full,Math.max(0,width-font.width("...")))+"...";g.text(font,fitted,x,y,color,false);}
  private void right(GuiGraphicsExtractor g,String value,int end,int y,int color){g.text(font,value,end-font.width(value),y,color,false);}
  private void meter(GuiGraphicsExtractor g,int x,int y,int width,int height,long value,long capacity,int color){g.fill(x,y,x+width,y+height,INSET);int filled=capacity<=0?0:(int)Math.round(width*Math.clamp(value/(double)capacity,0,1));if(filled>0)g.fill(x,y,x+filled,y+height,color);}

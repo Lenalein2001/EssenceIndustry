@@ -69,6 +69,15 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 
+# Mystical Agriculture discovers plugins in loader order. ATM Compat owns the
+# shared metal crops when its module is enabled.
+[[dependencies.${mod_id}]]
+modId="atmcompat"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
 [[dependencies.${mod_id}]]
 modId="draconicevolution"
 type="optional"

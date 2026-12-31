@@ -1,0 +1,1 @@
+{"model": {"type": "minecraft:composite", "models": [{"type": "minecraft:model", "model": "essenceindustry:block/tokamak/chamber_standalone"}, {"type": "minecraft:model", "model": "essenceindustry:block/tokamak/chamber_standalone_glass"}]}}

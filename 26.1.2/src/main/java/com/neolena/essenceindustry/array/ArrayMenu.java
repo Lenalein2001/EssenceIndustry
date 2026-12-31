@@ -133,6 +133,7 @@ public final class ArrayMenu extends AbstractContainerMenu {
  @Override public void clicked(int slot,int button,ContainerInput input,Player player){
   if(!stillValid(player)||!player.mayBuild()||(slot>=0&&slot<slots.size()&&!slots.get(slot).isActive()))return;
   if(tile!=null&&slot>=0&&slot<36&&appeng.api.crafting.PatternDetailsHelper.isEncodedPattern(getCarried())&&!slots.get(slot).mayPlace(getCarried()))player.sendSystemMessage(tile.patternRejection(patternPage,getCarried()));
+  if(tile!=null&&slot>=36&&slot<52&&ArrayNativeProcessRecipes.machineRefusal(getCarried())!=ArrayNativeProcessRecipes.Refusal.NONE)player.sendSystemMessage(net.minecraft.network.chat.Component.literal(ArrayNativeProcessRecipes.machineRefusal(getCarried()).explanation()));
   super.clicked(slot,button,input,player);
  }
  @Override public void removed(Player player){super.removed(player);if(tile!=null)for(var slot:slots)if(slot instanceof ArraySlot array)tile.unwatch(array);}
@@ -156,7 +157,7 @@ public final class ArrayMenu extends AbstractContainerMenu {
    }
    else if(source.getItem() instanceof ArrayUpgradeItem upgrade){selectTab(0);start=UPGRADE_START+upgrade.kind.ordinal();end=start+1;}
    else if(ArrayRecipes.machine(source)){selectTab(0);start=36;end=52;}
-   else return ItemStack.EMPTY;
+   else {var refusal=ArrayNativeProcessRecipes.machineRefusal(source);if(tile!=null&&refusal!=ArrayNativeProcessRecipes.Refusal.NONE)player.sendSystemMessage(net.minecraft.network.chat.Component.literal(refusal.explanation()));return ItemStack.EMPTY;}
    if(!moveItemStackTo(source,start,end,false))return ItemStack.EMPTY;
   }
   if(source.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();slot.onTake(player,source);return before;

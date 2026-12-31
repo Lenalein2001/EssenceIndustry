@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QCQ",
+    "CRC",
+    "QCQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "C": "minecraft:clay_ball",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "essenceindustry:lithium_feedstock",
+    "count": 4
+  }
+}

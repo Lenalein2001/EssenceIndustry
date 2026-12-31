@@ -101,6 +101,34 @@
     "essenceindustry:turbine_coil_enriched",
     "essenceindustry:turbine_coil_mox",
     "essenceindustry:turbine_coil_plutonium",
-    "essenceindustry:turbine_coil_advanced"
+    "essenceindustry:turbine_coil_advanced",
+    {
+      "id": "essenceindustry:isotope_separator",
+      "required": false
+    },
+    {
+      "id": "essenceindustry:neutron_activator",
+      "required": false
+    },
+    {
+      "id": "essenceindustry:lithium_irradiator",
+      "required": false
+    },
+    "essenceindustry:tokamak_chamber",
+    "essenceindustry:tokamak_coil",
+    "essenceindustry:tokamak_support",
+    "essenceindustry:tokamak_controller",
+    "essenceindustry:tokamak_service",
+    "essenceindustry:tokamak_injector",
+    "essenceindustry:tokamak_thermal_port",
+    "essenceindustry:tokamak_igniter",
+    "essenceindustry:stellarator_chamber",
+    "essenceindustry:stellarator_coil",
+    "essenceindustry:stellarator_support",
+    "essenceindustry:stellarator_controller",
+    "essenceindustry:stellarator_service",
+    "essenceindustry:stellarator_injector",
+    "essenceindustry:stellarator_thermal_port",
+    "essenceindustry:stellarator_igniter"
   ]
 }

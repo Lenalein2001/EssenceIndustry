@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CWC",
+    "WFW",
+    "CWC"
+  ],
+  "key": {
+    "C": "essenceindustry:tokamak_coil",
+    "W": "essenceindustry:superconducting_winding",
+    "F": "essenceindustry:field_control_processor"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_coil",
+    "count": 12
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "RFR",
+    "SCS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "C": "minecraft:copper_block",
+    "R": "essenceindustry:industrial_control_circuit",
+    "F": "essenceindustry:field_control_processor"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_service",
+    "count": 4
+  }
+}

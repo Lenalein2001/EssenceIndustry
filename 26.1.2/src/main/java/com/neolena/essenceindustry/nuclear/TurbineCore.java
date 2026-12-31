@@ -29,5 +29,16 @@ public final class TurbineCore {
  }
  /** Degrees per game tick; 60 RPM is exactly one revolution per second at 20 TPS. */
  public static double degreesPerTick(double rpm){return rpm*.3;}
+ /** Steam admission and electrical load are independent, including while the rotor coasts. */
+ static String operatingIssue(Result result,boolean valveOpen,boolean redstone,boolean coilsEngaged,int flowLimit){
+  if(result.consumed()>0&&result.state().water()==TANK)return "Condensate tank full. Excess water vents.";
+  if(!valveOpen)return "Steam valve closed";
+  if(redstone)return "Steam intake paused by redstone";
+  if(flowLimit==0)return "Raise the steam flow limit";
+  if(result.state().steam()==0&&result.consumed()==0)return "Supply steam to the intake";
+  if(!coilsEngaged)return "Coils disengaged. No FE output.";
+  if(result.state().energy()==CAPACITY)return "Energy buffer full. Connect an FE sink.";
+  return result.consumed()>0?"Steam flowing":"At target speed";
+ }
  private TurbineCore(){}
 }

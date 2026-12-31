@@ -1,0 +1,52 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "formed": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "essenceindustry:block/stellarator/raw_service",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "formed": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "essenceindustry:block/stellarator/raw_service",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "formed": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "essenceindustry:block/stellarator/raw_service",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "formed": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "essenceindustry:block/stellarator/raw_service",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "formed": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/stellarator/raw_empty"
+      }
+    }
+  ]
+}

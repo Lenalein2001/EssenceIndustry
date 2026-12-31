@@ -1,0 +1,28 @@
+{
+  "type": "essenceindustry:process",
+  "version": 1,
+  "machine": "essenceindustry:neutron_activator",
+  "duration": 400,
+  "energy": 2000000,
+  "inputs": [
+    {
+      "exact": {
+        "item": {
+          "id": "essenceindustry:lithium_feedstock"
+        }
+      },
+      "amount": 1
+    }
+  ],
+  "outputs": [
+    {
+      "resource": {
+        "fluid": {
+          "id": "essenceindustry:tritium"
+        }
+      },
+      "amount": 1000
+    }
+  ],
+  "requirements": []
+}

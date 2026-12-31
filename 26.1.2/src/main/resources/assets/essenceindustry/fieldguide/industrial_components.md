@@ -5,6 +5,8 @@ navigation:
 item_ids:
 - essenceindustry:industrial_control_circuit
 - essenceindustry:induction_winding
+- essenceindustry:superconducting_winding
+- essenceindustry:field_control_processor
 ---
 # Industrial components
 
@@ -28,6 +30,18 @@ For a starter reactor with one fuel column, craft **one circuit batch and two wi
 
 The three fuel-plant controllers each use one circuit. Their center ingredients identify the process: a Blast Furnace for enrichment, a Cauldron for reprocessing and a Piston for fabrication.
 
-These are ordinary machine components. Quantum Alloy, Quantum Circuits and Quantum Cores remain the separate, more expensive branch used by quantum tools and their modules. The Model Copier also consumes one Quantum Circuit per copy.
+These are ordinary machine components. Quantum Alloy, Quantum Circuits and Quantum Cores remain the more expensive branch used by quantum tools, their modules and fusion equipment. The Model Copier also consumes one Quantum Circuit per copy.
 
 [Build a first reactor](reactor_building.md) - [Craft reactor parts](reactor_parts.md) - [Follow the fuel cycle](nuclear_fuels.md)
+
+## Fusion components
+
+**Superconducting Winding:** upgrade ordinary Induction Windings with copper blocks and Quantum Alloy. One craft produces four; they provide the magnetic hardware for Tokamak Coils and Ignition Assemblies. Its silver spool and cyan side channel distinguish it from the copper Induction Winding.
+
+<Recipe id="essenceindustry:superconducting_winding" />
+
+**Field Control Processor:** combines Quantum Circuits, Quantum Alloy, Industrial Control Circuits and redstone blocks. One craft produces two. This pinned chip provides control electronics for the Tokamak controller and service connections.
+
+<Recipe id="essenceindustry:field_control_processor" />
+
+[Build and fuel a Tokamak](fusion.md)

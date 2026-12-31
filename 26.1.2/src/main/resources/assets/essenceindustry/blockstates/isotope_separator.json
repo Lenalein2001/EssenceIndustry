@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "essenceindustry:block/isotope_separator",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "essenceindustry:block/isotope_separator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "essenceindustry:block/isotope_separator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "essenceindustry:block/isotope_separator",
+      "y": 270
+    }
+  }
+}

@@ -66,6 +66,7 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
  private long lastPortTransfer=Long.MIN_VALUE;private int pullCursor;
  private int issueItem,issueFound,issueRequired;
  public int issueItem(){return issueItem;}public int issueFound(){return issueFound;}public int issueRequired(){return issueRequired;}
+ private FuelPlantStructure.Search validationSearch;private boolean validationPending;private long validationRevision,validationRetryAt;
  private int fabricationMode=4,fuelStatus=5;private boolean processing,formed,structureDirty=true,running,visualRunning;private long lastStructureCheck=Long.MIN_VALUE,attemptedRevision=-1,attemptedEnergy=-1;private BlockPos issue=BlockPos.ZERO;
  private final SnapshotJournal<JobState> journal=new SnapshotJournal<>(){protected JobState createSnapshot(){return new JobState(job);}protected void revertToSnapshot(JobState before){job=before.value;}protected void onRootCommit(JobState before){setChanged();}};
  private final SimpleEnergyHandler energy=new SimpleEnergyHandler(1000000,1000000,1000000){@Override protected void onEnergyChanged(int old){setChanged();wake(5);}};
@@ -103,8 +104,8 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
  @Override public boolean safeToMove(){return com.neolena.essenceindustry.blueprint.BlueprintStorage.safeToMove(this)&&!processing&&jobRecovery==null&&!(job!=null&&super.quarantined())&&super.safeToMove();}
  @Override public boolean available(){return !processing&&super.available();}
  @Override public int status(){return quarantined()?3:fuelStatus;}
- @Override public boolean contains(BlockPos pos){var min=layout().minimum(layoutAnchor(),facing());var max=layout().maximum(layoutAnchor(),facing());return pos.getX()>=min.getX()&&pos.getX()<=max.getX()&&pos.getY()>=min.getY()&&pos.getY()<=max.getY()&&pos.getZ()>=min.getZ()&&pos.getZ()<=max.getZ();}
- @Override public void partChanged(BlockPos pos){if(contains(pos)){structureDirty=true;attemptedRevision=-1;wake(2);StructureValidationQueue.request(this,this::structureTick);}}
+ @Override public boolean contains(BlockPos pos){if(validationSearch!=null&&validationSearch.contains(pos))return true;var min=layout().minimum(layoutAnchor(),facing());var max=layout().maximum(layoutAnchor(),facing());return pos.getX()>=min.getX()&&pos.getX()<=max.getX()&&pos.getY()>=min.getY()&&pos.getY()<=max.getY()&&pos.getZ()>=min.getZ()&&pos.getZ()<=max.getZ();}
+ @Override public void partChanged(BlockPos pos){if(contains(pos)){invalidateValidation();attemptedRevision=-1;wake(2);validateStructure();}}
  @Override public void open(Player player){if(player instanceof ServerPlayer server&&available())server.openMenu(new SimpleMenuProvider((id,inv,p)->new SeedCrafterMenu(id,inv,this),Component.translatable(getBlockState().getBlock().getDescriptionId())),b->{b.writeBlockPos(worldPosition);b.writeVarInt(BuiltInRegistries.BLOCK.getId(getBlockState().getBlock()));});}
  @Override public ResourceHandler<ItemResource> itemPort(String role){return switch(role){case "fuel_input"->inputPort;case "waste_output"->outputPort;default->null;};}
  private ResourceHandler<ItemResource> createPort(boolean input){
@@ -120,20 +121,46 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
    public int extract(int i,ItemResource r,int n,TransactionContext tx){return !input&&allowed(i)?delegate.extract(i,r,n,tx):0;}
   };
  }
+ @Override public EnergyDirection energyDirection(String role){return EnergyDirection.INPUT;}
  @Override public EnergyHandler energyPort(String role){return role.equals("energy_out")&&formed()?energyInput:null;}
  private void registerOwner(){if(level instanceof ServerLevel)NuclearOwners.register(level,worldPosition,layout().minimum(layoutAnchor(),facing()),layout().maximum(layoutAnchor(),facing()));}
- @Override public void onLoad(){super.onLoad();com.neolena.essenceindustry.blueprint.BlueprintAutomation.loaded(this);structureDirty=true;lastStructureCheck=Long.MIN_VALUE;registerOwner();}
- @Override public void onChunkUnloaded(){com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);running=false;super.onChunkUnloaded();}
- @Override public void setRemoved(){com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);super.setRemoved();}
+ @Override public void onLoad(){super.onLoad();com.neolena.essenceindustry.blueprint.BlueprintAutomation.loaded(this);invalidateValidation();lastStructureCheck=Long.MIN_VALUE;registerOwner();}
+ @Override public void onChunkUnloaded(){invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);running=false;super.onChunkUnloaded();}
+ @Override public void setRemoved(){invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);super.setRemoved();}
  public void structureTick(){if(structureDirty&&!isRemoved()&&available())validateStructure();}
+ public boolean validationPending(){return validationPending;}
+ private void invalidateValidation(){structureDirty=true;validationRevision++;validationPending=false;validationSearch=null;validationRetryAt=0;StructureValidationQueue.cancel(this);}
  public boolean validateStructure(){
-  if(!(level instanceof ServerLevel server))return false;if(!formed&&!FuelPlantStructure.check(server,worldPosition,facing(),machine()).valid())FuelPlantStructure.discover(this);registerOwner();var result=FuelPlantStructure.check(server,worldPosition,facing(),machine());lastStructureCheck=level.getGameTime();structureDirty=false;attemptedRevision=-1;issue=result.issue();issueItem=result.component().isEmpty()?0:BuiltInRegistries.ITEM.getId(FuelPlantLayout.block(machine(),result.component()).asItem());issueFound=result.found();issueRequired=result.required();
-  if(result.valid()){var foundPorts=new ArrayList<BlockPos>();for(var p:BlockPos.betweenClosed(layout().minimum(layoutAnchor(),facing()),layout().maximum(layoutAnchor(),facing())))if(NuclearReactor.PORTS.contains(NuclearReactor.kind(level.getBlockState(p))))foundPorts.add(p.immutable());transferPorts=List.copyOf(foundPorts);}else transferPorts=List.of();
-  boolean changed=formed!=result.valid();formed=result.valid();if(!formed){fuelStatus=result.status();running=false;}else if(fuelStatus>=5&&fuelStatus!=9)fuelStatus=job==null?1:0;
-  if(changed&&result.status()!=7)FuelPlantStructure.visuals(server,worldPosition,facing(),machine(),formed,false);
-  return formed;
- }
- private void visuals(){if(!(level instanceof ServerLevel server))return;if(visualRunning!=running){visualRunning=running;FuelPlantStructure.visuals(server,worldPosition,facing(),machine(),formed,running);}}
+  if(!(level instanceof ServerLevel server)||validationPending||!available()||level.getGameTime()<validationRetryAt)return formed();
+  var anchor=layoutAnchor();var direction=facing();long revision=validationRevision;
+  var search=new FuelPlantStructure.Search(server,worldPosition,anchor,direction,machine(),!formed);
+  validationPending=true;validationSearch=search;NuclearOwners.register(level,worldPosition,search.minimum(),search.maximum());
+  StructureValidationQueue.request(this,new com.neolena.essenceindustry.machine.BudgetedValidationQueue.Task(){
+   private boolean stale;
+   public com.neolena.essenceindustry.machine.BudgetedValidationQueue.Progress step(int allowance){
+    if(revision!=validationRevision||!available()||!anchor.equals(layoutAnchor())||direction!=facing()){stale=true;return new com.neolena.essenceindustry.machine.BudgetedValidationQueue.Progress(0,true);}
+    int used=search.step(allowance);return new com.neolena.essenceindustry.machine.BudgetedValidationQueue.Progress(used,search.result()!=null);
+   }
+   public void complete(){
+    if(revision!=validationRevision)return;validationPending=false;validationSearch=null;
+    if(stale||!available()||!anchor.equals(layoutAnchor())||direction!=facing()){structureDirty=true;return;}
+    var result=search.result();
+    if(result.valid()){
+     com.neolena.essenceindustry.blueprint.ControllerPlacement.set(FuelProcessorTile.this,search.anchor());
+     com.neolena.essenceindustry.blueprint.ControllerPlacement.setFacing(FuelProcessorTile.this,search.facing());
+    }
+    registerOwner();lastStructureCheck=level.getGameTime();structureDirty=result.status()==7;attemptedRevision=-1;
+    if(structureDirty)validationRetryAt=level.getGameTime()+20;
+    issue=result.issue();issueItem=result.component().isEmpty()?0:BuiltInRegistries.ITEM.getId(FuelPlantLayout.block(machine(),result.component()).asItem());issueFound=result.found();issueRequired=result.required();
+    transferPorts=search.ports();boolean changed=formed!=result.valid();formed=result.valid();
+    if(!formed){fuelStatus=result.status();running=false;}else if(fuelStatus>=5&&fuelStatus!=9)fuelStatus=job==null?1:0;
+    if(changed&&result.status()!=7)FuelPlantStructure.visuals(server,worldPosition,facing(),machine(),formed,false);
+    wake(1);
+   }
+   public void failed(RuntimeException error){if(revision==validationRevision){validationPending=false;validationSearch=null;registerOwner();structureDirty=true;validationRetryAt=level.getGameTime()+100;fuelStatus=5;}}
+  });
+  return formed();
+ } private void visuals(){if(!(level instanceof ServerLevel server))return;if(visualRunning!=running){visualRunning=running;FuelPlantStructure.visuals(server,worldPosition,facing(),machine(),formed,running);}}
  /** Parent scheduler also drains completed output through ordinary adjacent inventories. */
  @Override public void work(){super.work();visuals();if(!isRemoved()&&!quarantined())wake(job==null?20:5);}
  public static int duration(FuelCycle.Process recipe){return recipe.machine().equals("fuel_enricher")?200:recipe.machine().equals("fuel_reprocessor")||recipe.outputs().getFirst().item().equals("advanced_nuclear_fuel")?400:100;}
@@ -142,7 +169,7 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
  @Override public boolean craftOne(){
   if(!available()||Transaction.getCurrentOpenedTransaction()!=null)return false;running=false;
   if(structureDirty||lastStructureCheck==Long.MIN_VALUE||level.getGameTime()-lastStructureCheck>=20)validateStructure();
-  if(!chunksLoaded()){structureDirty=true;formed=false;fuelStatus=7;return false;}
+  if(!chunksLoaded()){if(!structureDirty||validationPending)invalidateValidation();fuelStatus=7;return false;}
   if(!formed())return false;
   long now=level.getGameTime();
   // Work wakes relative to this host, so a global modulo gate can starve every transfer.
@@ -196,7 +223,7 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
  @Override protected void loadAdditional(ValueInput in){
   super.loadAdditional(in);fabricationMode=Math.clamp(in.getIntOr("fabricationMode",0),0,4);lastRecipe=in.getStringOr("fuelLastRecipe","");queueRevision=Long.MIN_VALUE;energy.set(Math.clamp(in.getIntOr("fuelProcessorEnergy",0),0,1000000));job=null;jobRecovery=null;jobSchema=in.getIntOr("fuelJobSchema",1);
   var raw=in.read("fuelJob",Codec.PASSTHROUGH);if(raw.isPresent()){var decoded=Job.CODEC.parse(raw.get());if(jobSchema==1&&decoded.result().isPresent()&&validJob(decoded.result().get()))job=decoded.result().get();else jobRecovery=raw.get();}
-  attemptedRevision=-1;attemptedEnergy=-1;structureDirty=true;formed=false;running=false;visualRunning=false;
+  attemptedRevision=-1;attemptedEnergy=-1;invalidateValidation();formed=false;running=false;visualRunning=false;
  }
  @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){com.neolena.essenceindustry.blueprint.BlueprintStorage.drop(this);
   if(level instanceof ServerLevel server){FuelPlantStructure.visuals(server,worldPosition,facing(),machine(),false,false);if(job!=null&&!quarantined()){var held=job.inputs;job=null;for(var input:held)Containers.dropItemStack(level,pos.getX(),pos.getY(),pos.getZ(),input.copy());}NuclearOwners.unregister(level,worldPosition);}

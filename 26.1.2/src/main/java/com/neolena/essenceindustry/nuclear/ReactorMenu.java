@@ -47,6 +47,7 @@ public final class ReactorMenu extends AbstractContainerMenu {
  public int water(){return Math.clamp(stat(16),0,ReactorSteam.MAX_TANK);}public int returnedWater(){return Math.clamp(stat(17),0,8000);}
  public int waterInputPorts(){return Math.max(0,stat(18));}public int steamOutputPorts(){return Math.max(0,stat(19));}
  public int controlColumnCount(){return Math.max(0,stat(24));}
+ public int ventedSteam(){return Math.max(0,stat(25));}
  public boolean activeCooling(){return stat(20)!=0;}public int steam(){return Math.max(0,stat(21));}public int fluidCapacity(){return Math.max(1,stat(22));}public boolean canSwitchMode(){return stat(23)!=0;}public long production(){return amount(8);}
  public long fuelUnits(){return amount(0);}public long wasteUnits(){return amount(1);}public long energy(){return amount(2);}public long heatUnits(){return amount(3);}
  public long fuelCapacityUnits(){return amount(4);}public long wasteCapacityUnits(){return amount(5);}public long energyCapacity(){return amount(6);}public long heatCapacityUnits(){return amount(7);}
@@ -63,7 +64,7 @@ public final class ReactorMenu extends AbstractContainerMenu {
    int fuel=-1;for(int i=0;i<ReactorFuels.ALL.size();i++)if(ReactorFuels.ALL.get(i).id().equals(core.fuelId()))fuel=i;stat(9,fuel);
    var state=tile.getBlockState();var face=state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)?state.getValue(BlockStateProperties.HORIZONTAL_FACING):state.hasProperty(BlockStateProperties.FACING)?state.getValue(BlockStateProperties.FACING):Direction.NORTH;stat(11,face.ordinal());
    stat(12,ReactorConfig.maxWidth());stat(13,ReactorConfig.maxDepth());stat(14,ReactorConfig.maxHeight());
-   stat(16,tile.water());stat(17,tile.returnedWater());stat(18,tile.waterInputPorts());stat(19,tile.steamOutputPorts());stat(20,tile.activeCooling()?1:0);stat(21,tile.steam());stat(22,tile.fluidCapacity());stat(23,tile.canSwitchMode()?1:0);stat(24,tile.controlColumnCount());amount(8,tile.production());
+   stat(16,tile.water());stat(17,tile.returnedWater());stat(18,tile.waterInputPorts());stat(19,tile.steamOutputPorts());stat(20,tile.activeCooling()?1:0);stat(21,tile.steam());stat(22,tile.fluidCapacity());stat(23,tile.canSwitchMode()?1:0);stat(24,tile.controlColumnCount());stat(25,tile.ventedSteam());amount(8,tile.production());
    amount(0,core.fuelUnits());amount(1,core.wasteUnits());amount(2,core.energy());amount(3,core.heatUnits());amount(4,rules.fuelCapacityUnits());amount(5,rules.wasteCapacityUnits());amount(6,rules.energyCapacity());amount(7,rules.heatCapacityUnits());
    String issue=tile.issue().getString();int length=Math.min(issue.length(),TEXT_LIMIT);if(length>0&&Character.isHighSurrogate(issue.charAt(length-1)))length--;stat(15,length);for(int i=0;i<TEXT_LIMIT;i++)data.set(TEXT_BASE+i,i<length?issue.charAt(i):0);
    refreshSlots();

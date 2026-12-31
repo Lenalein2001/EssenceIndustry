@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "FPF",
+    "SCS"
+  ],
+  "key": {
+    "S": "essenceindustry:tokamak_service",
+    "C": "minecraft:copper_block",
+    "F": "essenceindustry:industrial_control_circuit",
+    "P": "essenceindustry:reactor_casing"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_service",
+    "count": 8
+  }
+}

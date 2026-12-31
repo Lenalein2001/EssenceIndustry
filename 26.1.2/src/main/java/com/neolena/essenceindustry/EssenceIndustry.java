@@ -16,6 +16,7 @@ public final class EssenceIndustry {
     public static final String MOD_ID = "essenceindustry";
 
     public EssenceIndustry(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        com.neolena.essenceindustry.process.ProcessRecipes.register(modBus);
         com.neolena.essenceindustry.migration.LegacyCompatibility.register(modBus);
         com.neolena.essenceindustry.compat.mysticalagriculture.PowahCropSupport.register(modBus);
         com.neolena.essenceindustry.compat.mysticalagriculture.CropTierCondition.register(modBus);
@@ -23,6 +24,8 @@ public final class EssenceIndustry {
         EssenceConverter.register(modBus);
         com.neolena.essenceindustry.nuclear.NuclearFuels.register(modBus);
         com.neolena.essenceindustry.nuclear.NuclearReactor.register(modBus);
+        com.neolena.essenceindustry.fusion.FusionReactor.register(modBus);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,com.neolena.essenceindustry.fusion.FusionConfig.SPEC,MOD_ID+"-fusion-server.toml");
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,com.neolena.essenceindustry.nuclear.ReactorConfig.SPEC,MOD_ID+"-reactor-server.toml");
         com.neolena.essenceindustry.simulation.CropSimulation.register(modBus);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,com.neolena.essenceindustry.simulation.SimulationConfig.SPEC);

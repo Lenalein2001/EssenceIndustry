@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "GQG",
+    "SCS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "F": "essenceindustry:field_control_processor",
+    "G": "minecraft:glass",
+    "Q": "essenceindustry:quantum_core",
+    "C": "essenceindustry:quantum_circuit"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_controller",
+    "count": 1
+  }
+}

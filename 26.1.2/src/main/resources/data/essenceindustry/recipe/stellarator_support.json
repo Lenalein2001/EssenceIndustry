@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "SPS",
+    "ISI"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "S": "essenceindustry:tokamak_support",
+    "P": "essenceindustry:reactor_casing"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_support",
+    "count": 16
+  }
+}

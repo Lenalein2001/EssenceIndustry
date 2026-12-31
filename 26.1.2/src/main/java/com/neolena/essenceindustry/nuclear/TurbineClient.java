@@ -35,11 +35,12 @@ public final class TurbineClient {
  }
  private static void submit(SubmitCustomGeometryEvent e){var v=e.getLevelRenderState().getRenderData(KEY);if(v==null)return;var stack=e.getPoseStack();stack.pushPose();stack.translate(-v.camera.x,-v.camera.y,-v.camera.z);
   e.getSubmitNodeCollector().submitCustomGeometry(stack,RenderTypes.entitySolid(Identifier.parse("essenceindustry:textures/block/reactor/steel.png")),(pose,vertices)->draw(v,pose,vertices));
-  if(v.rotors.stream().anyMatch(r->r.wisps>0))e.getSubmitNodeCollector().submitCustomGeometry(stack,RenderTypes.entityTranslucent(Identifier.parse("minecraft:textures/particle/generic_5.png")),(pose,vertices)->steam(v,pose,vertices));stack.popPose();
+  if(v.rotors.stream().anyMatch(r->r.wisps>0))e.getSubmitNodeCollector().submitCustomGeometry(stack,RenderTypes.entityTranslucent(Identifier.parse("essenceindustry:textures/block/reactor/steam_jet.png")),(pose,vertices)->steam(v,pose,vertices));stack.popPose();
  }
  private static void draw(View v,PoseStack.Pose p,VertexConsumer out){for(var s:v.rotors){
   // The whole axle and generator core share the blade angle, including the coil chamber.
-  for(int segment=1;segment<s.length-1;segment++)cylinder(s,p,out,.1875,segment-.5,segment+.5,0xFFBBC8CE);
+  // A continuous shaft avoids overlapping end caps between every pair of stages.
+  cylinder(s,p,out,.1875,.5,s.length-1.5,0xFFBBC8CE);
   for(int stage=0;stage<s.blades;stage++)cylinder(s,p,out,.23,stage+1.9,stage+2.1,0xFFCBD5DA);
   cylinder(s,p,out,.36,s.blades+2.65,s.length-1.5,0xFF728A96);
   cylinder(s,p,out,.48,s.length-1.7,s.length-1.5,0xFFBBC8CE);
@@ -48,7 +49,17 @@ public final class TurbineClient {
   for(int blade=0;blade<4;blade++){
    double theta=s.angle+blade*Math.PI/2+slice*.14,r=TurbineVisuals.radius(s.width),tip=TurbineVisuals.bladeHalfWidth(s.width);
    double[][] points={{.16,-.12,-.12},{r,-tip,-.04},{r,tip,.12},{.16,.12,.04},{.16,-.12,-.04},{r,-tip,.04},{r,tip,.20},{.16,.12,.12}};var positions=new Vec3[8];
-   for(int i=0;i<8;i++){var q=points[i];positions[i]=s.point(q[0]*Math.cos(theta)-q[1]*Math.sin(theta),q[0]*Math.sin(theta)+q[1]*Math.cos(theta),q[2]+2+slice);}box(p,out,positions,s.light,0xFFFFFFFF);
+   double cos=Math.cos(theta),sin=Math.sin(theta);
+   for(int i=0;i<8;i++){var q=points[i];positions[i]=s.point(q[0]*cos-q[1]*sin,q[0]*sin+q[1]*cos,q[2]+2+slice);}
+   // Bevel the approach to the blade tips with a narrow, flush titanium wear strip.
+   Vec3[] tipBand=positions.clone();
+   for(int i:new int[]{1,2,5,6}){
+    int root=i==1||i==5?i-1:i+1;
+    positions[i]=positions[i].lerp(positions[root],.095);
+    tipBand[root]=positions[i];
+   }
+   bladeSection(p,out,positions,s.light,0xffc7dae3,false);
+   bladeSection(p,out,tipBand,s.light,0xfff0b976,true);
   }
   for(int nozzle=0;nozzle<2;nozzle++){
    var q=TurbineVisuals.jet(s.width,slice,nozzle,0);double angle=Math.PI/4+nozzle*Math.PI;var points=new Vec3[8];
@@ -57,6 +68,14 @@ public final class TurbineClient {
    if(slice==0){double r=TurbineVisuals.radius(s.width)+.25,x=r*Math.cos(angle),y=r*Math.sin(angle);var rail=new Vec3[]{s.point(x-.04,y-.04,1.2),s.point(x+.04,y-.04,1.2),s.point(x+.04,y+.04,1.2),s.point(x-.04,y+.04,1.2),s.point(x-.04,y-.04,s.blades+1.8),s.point(x+.04,y-.04,s.blades+1.8),s.point(x+.04,y+.04,s.blades+1.8),s.point(x-.04,y+.04,s.blades+1.8)};box(p,out,rail,s.light,0xFF657F88);for(double z:new double[]{1.2,s.blades+1.8}){var link=new Vec3[8];for(int i=0;i<8;i++){double rr=(i&1)==0?.4:r,side=(i&2)==0?-.05:.05,zz=z+((i&4)==0?-.05:.05);link[i]=s.point(rr*Math.cos(angle)-side*Math.sin(angle),rr*Math.sin(angle)+side*Math.cos(angle),zz);}box(p,out,new Vec3[]{link[0],link[1],link[3],link[2],link[4],link[5],link[7],link[6]},s.light,0xFF657F88);}}
   }
  }}}
+ private static final int[][] BLADE_FACES={{0,3,2,1},{4,5,6,7},{0,1,5,4},{3,7,6,2},{0,4,7,3},{1,2,6,5}};
+ private static void bladeSection(PoseStack.Pose p,VertexConsumer out,Vec3[] points,int light,int color,boolean tip){
+  for(int i=0;i<BLADE_FACES.length;i++){
+   if(i==(tip?4:5))continue;
+   var face=BLADE_FACES[i];
+   quad(p,out,new Vec3[]{points[face[0]],points[face[1]],points[face[2]],points[face[3]]},light,color);
+  }
+ }
  private static void steam(View v,PoseStack.Pose p,VertexConsumer out){for(var s:v.rotors)for(int stage=0;stage<s.blades;stage++)for(int nozzle=0;nozzle<2;nozzle++)for(int n=0;n<s.wisps;n++){
   double age=(v.time*2.8+n/(double)s.wisps+stage*.21+nozzle*.37)%1;var q=TurbineVisuals.jet(s.width,stage,nozzle,age);Vec3 center=s.point(q.x(),q.y(),q.z());Vec3 normal=v.camera.subtract(center).normalize(),right=new Vec3(0,1,0).cross(normal).normalize();if(right.lengthSqr()<.01)right=new Vec3(1,0,0);Vec3 up=normal.cross(right).normalize();double size=.06+age*.13;right=right.scale(size);up=up.scale(size);
   int alpha=(int)(Math.sin(Math.PI*age)*135);quad(p,out,new Vec3[]{center.subtract(right).subtract(up),center.add(right).subtract(up),center.add(right).add(up),center.subtract(right).add(up)},s.light,(alpha<<24)|0xD9EFF5);

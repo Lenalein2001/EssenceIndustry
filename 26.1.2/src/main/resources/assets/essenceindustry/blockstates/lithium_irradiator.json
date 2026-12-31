@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "essenceindustry:block/lithium_irradiator",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "essenceindustry:block/lithium_irradiator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "essenceindustry:block/lithium_irradiator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "essenceindustry:block/lithium_irradiator",
+      "y": 270
+    }
+  }
+}

@@ -81,8 +81,11 @@ public final class BlueprintRepair {
  }
  private static boolean insidePlan(BlockEntity host,ItemStack bank,BlockPos pos){
   var settings=PlannerItem.settings(bank);Direction face;
-  if(host instanceof ReactorTile tile)face=tile.facing();else if(host instanceof TurbineTile tile)face=tile.facing();else if(host instanceof FuelProcessorTile tile)face=tile.facing();else if(net.neoforged.fml.ModList.get().isLoaded("ae2")&&AeOwnership.isArray(host))face=AeOwnership.facing(host);else return false;
-  var origin=ControllerPlacement.anchor(host);var a=BlueprintPlan.position(origin,face,settings,BlockPos.ZERO);var b=BlueprintPlan.position(origin,face,settings,new BlockPos(settings.width()-1,settings.height()-1,settings.depth()-1));
+  if(host instanceof BlueprintHost h)face=h.blueprintFacing();else if(host instanceof ReactorTile tile)face=tile.facing();else if(host instanceof TurbineTile tile)face=tile.facing();else if(host instanceof FuelProcessorTile tile)face=tile.facing();else if(net.neoforged.fml.ModList.get().isLoaded("ae2")&&AeOwnership.isArray(host))face=AeOwnership.facing(host);else return false;
+  var origin=ControllerPlacement.anchor(host);
+  if(settings.sparseFusion())return host instanceof com.neolena.essenceindustry.fusion.FusionController reactor
+      &&settings.equals(reactor.blueprintSettings())&&origin.equals(host.getBlockPos())&&reactor.contains(pos);
+  var a=BlueprintPlan.position(origin,face,settings,BlockPos.ZERO);var b=BlueprintPlan.position(origin,face,settings,new BlockPos(settings.width()-1,settings.height()-1,settings.depth()-1));
   return pos.getX()>=Math.min(a.getX(),b.getX())&&pos.getX()<=Math.max(a.getX(),b.getX())&&pos.getY()>=Math.min(a.getY(),b.getY())&&pos.getY()<=Math.max(a.getY(),b.getY())&&pos.getZ()>=Math.min(a.getZ(),b.getZ())&&pos.getZ()<=Math.max(a.getZ(),b.getZ());
  }
  private static void restore(ServerLevel level,List<BlockSnapshot> snapshots){level.restoringBlockSnapshots=true;try{for(int i=snapshots.size()-1;i>=0;i--)snapshots.get(i).restore(snapshots.get(i).getFlags()|Block.UPDATE_CLIENTS);}finally{level.restoringBlockSnapshots=false;}}

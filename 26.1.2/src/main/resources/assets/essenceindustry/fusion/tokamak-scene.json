@@ -1,0 +1,10559 @@
+{
+  "id": "tokamak_exposed_coils_visual",
+  "blocks": [
+    {
+      "pos": [
+        -1,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        -1,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 4,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 4,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 5,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        1,
+        10
+      ],
+      "kind": "coil",
+      "shape": 5,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 6,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        1,
+        12
+      ],
+      "kind": "coil",
+      "shape": 7,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        2,
+        10
+      ],
+      "kind": "coil",
+      "shape": 8,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 9,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        2,
+        12
+      ],
+      "kind": "coil",
+      "shape": 10,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        3,
+        10
+      ],
+      "kind": "coil",
+      "shape": 11,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 12,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        3,
+        12
+      ],
+      "kind": "coil",
+      "shape": 13,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        4,
+        10
+      ],
+      "kind": "coil",
+      "shape": 14,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 15,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        4,
+        12
+      ],
+      "kind": "coil",
+      "shape": 16,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        5,
+        10
+      ],
+      "kind": "coil",
+      "shape": 17,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 18,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        5,
+        12
+      ],
+      "kind": "coil",
+      "shape": 19,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        6,
+        11
+      ],
+      "kind": "coil",
+      "shape": 20,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        0,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 21,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        4,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        5,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        1,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 22,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 6,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 7,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        2,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 23,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        2
+      ],
+      "kind": "support",
+      "shape": 8,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 9,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        4
+      ],
+      "kind": "support",
+      "shape": 10,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 11,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 12,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        18
+      ],
+      "kind": "support",
+      "shape": 13,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 14,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        0,
+        20
+      ],
+      "kind": "support",
+      "shape": 15,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "kind": "coil",
+      "shape": 24,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "kind": "coil",
+      "shape": 25,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        1,
+        18
+      ],
+      "kind": "coil",
+      "shape": 26,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        1,
+        19
+      ],
+      "kind": "coil",
+      "shape": 27,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        2,
+        3
+      ],
+      "kind": "coil",
+      "shape": 28,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        2,
+        4
+      ],
+      "kind": "coil",
+      "shape": 29,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        2,
+        18
+      ],
+      "kind": "coil",
+      "shape": 30,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        2,
+        19
+      ],
+      "kind": "coil",
+      "shape": 31,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        3
+      ],
+      "kind": "coil",
+      "shape": 32,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        4
+      ],
+      "kind": "coil",
+      "shape": 33,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        18
+      ],
+      "kind": "coil",
+      "shape": 34,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        3,
+        19
+      ],
+      "kind": "coil",
+      "shape": 35,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        3
+      ],
+      "kind": "coil",
+      "shape": 36,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        4
+      ],
+      "kind": "coil",
+      "shape": 37,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        18
+      ],
+      "kind": "coil",
+      "shape": 38,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        4,
+        19
+      ],
+      "kind": "coil",
+      "shape": 39,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        3
+      ],
+      "kind": "coil",
+      "shape": 40,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        4
+      ],
+      "kind": "coil",
+      "shape": 41,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        18
+      ],
+      "kind": "coil",
+      "shape": 42,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        5,
+        19
+      ],
+      "kind": "coil",
+      "shape": 43,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        3
+      ],
+      "kind": "coil",
+      "shape": 44,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        6,
+        19
+      ],
+      "kind": "coil",
+      "shape": 45,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        3,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 46,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 16,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 17,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 18,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        1,
+        3
+      ],
+      "kind": "coil",
+      "shape": 47,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        1,
+        10
+      ],
+      "kind": "coil",
+      "shape": 48,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 49,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        1,
+        12
+      ],
+      "kind": "coil",
+      "shape": 50,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        1,
+        19
+      ],
+      "kind": "coil",
+      "shape": 51,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        2,
+        3
+      ],
+      "kind": "coil",
+      "shape": 52,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        2,
+        10
+      ],
+      "kind": "coil",
+      "shape": 53,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 54,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        2,
+        12
+      ],
+      "kind": "coil",
+      "shape": 55,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        2,
+        19
+      ],
+      "kind": "coil",
+      "shape": 56,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        3
+      ],
+      "kind": "coil",
+      "shape": 57,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        10
+      ],
+      "kind": "coil",
+      "shape": 58,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 59,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        12
+      ],
+      "kind": "coil",
+      "shape": 60,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        3,
+        19
+      ],
+      "kind": "coil",
+      "shape": 61,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        3
+      ],
+      "kind": "coil",
+      "shape": 62,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        10
+      ],
+      "kind": "coil",
+      "shape": 63,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 64,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        12
+      ],
+      "kind": "coil",
+      "shape": 65,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        4,
+        19
+      ],
+      "kind": "coil",
+      "shape": 66,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        3
+      ],
+      "kind": "coil",
+      "shape": 67,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        10
+      ],
+      "kind": "coil",
+      "shape": 68,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 69,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        12
+      ],
+      "kind": "coil",
+      "shape": 70,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        5,
+        19
+      ],
+      "kind": "coil",
+      "shape": 71,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        11
+      ],
+      "kind": "coil",
+      "shape": 72,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        7,
+        4
+      ],
+      "kind": "coil",
+      "shape": 73,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        4,
+        7,
+        18
+      ],
+      "kind": "coil",
+      "shape": 74,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 19,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 20,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 21,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 22,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 23,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        7,
+        5
+      ],
+      "kind": "coil",
+      "shape": 75,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        5,
+        7,
+        17
+      ],
+      "kind": "coil",
+      "shape": 76,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        5
+      ],
+      "kind": "support",
+      "shape": 24,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 25,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        7
+      ],
+      "kind": "support",
+      "shape": 26,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        15
+      ],
+      "kind": "support",
+      "shape": 27,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 28,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        0,
+        17
+      ],
+      "kind": "support",
+      "shape": 29,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        1,
+        6
+      ],
+      "kind": "coil",
+      "shape": 77,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        1,
+        7
+      ],
+      "kind": "coil",
+      "shape": 78,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        1,
+        15
+      ],
+      "kind": "coil",
+      "shape": 79,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        1,
+        16
+      ],
+      "kind": "coil",
+      "shape": 80,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        2,
+        6
+      ],
+      "kind": "coil",
+      "shape": 81,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        2,
+        7
+      ],
+      "kind": "coil",
+      "shape": 82,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        2,
+        15
+      ],
+      "kind": "coil",
+      "shape": 83,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        2,
+        16
+      ],
+      "kind": "coil",
+      "shape": 84,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        6
+      ],
+      "kind": "coil",
+      "shape": 85,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        7
+      ],
+      "kind": "coil",
+      "shape": 86,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        15
+      ],
+      "kind": "coil",
+      "shape": 87,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        16
+      ],
+      "kind": "coil",
+      "shape": 88,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        6
+      ],
+      "kind": "coil",
+      "shape": 89,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        7
+      ],
+      "kind": "coil",
+      "shape": 90,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        15
+      ],
+      "kind": "coil",
+      "shape": 91,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        16
+      ],
+      "kind": "coil",
+      "shape": 92,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        4,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        6
+      ],
+      "kind": "coil",
+      "shape": 93,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        7
+      ],
+      "kind": "coil",
+      "shape": 94,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        15
+      ],
+      "kind": "coil",
+      "shape": 95,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        16
+      ],
+      "kind": "coil",
+      "shape": 96,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        5,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        6
+      ],
+      "kind": "coil",
+      "shape": 97,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        16
+      ],
+      "kind": "coil",
+      "shape": 98,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        7,
+        6
+      ],
+      "kind": "coil",
+      "shape": 99,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        6,
+        7,
+        16
+      ],
+      "kind": "coil",
+      "shape": 100,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 30,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        0,
+        7
+      ],
+      "kind": "support",
+      "shape": 31,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        0,
+        15
+      ],
+      "kind": "support",
+      "shape": 32,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 33,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        1,
+        6
+      ],
+      "kind": "coil",
+      "shape": 101,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        1,
+        16
+      ],
+      "kind": "coil",
+      "shape": 102,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        2,
+        6
+      ],
+      "kind": "coil",
+      "shape": 103,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        2,
+        16
+      ],
+      "kind": "coil",
+      "shape": 104,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        6
+      ],
+      "kind": "coil",
+      "shape": 105,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        16
+      ],
+      "kind": "coil",
+      "shape": 106,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        6
+      ],
+      "kind": "coil",
+      "shape": 107,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        16
+      ],
+      "kind": "coil",
+      "shape": 108,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        6
+      ],
+      "kind": "coil",
+      "shape": 109,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        16
+      ],
+      "kind": "coil",
+      "shape": 110,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        7,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        8,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        0
+      ],
+      "kind": "controller",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        3,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        9,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        -1
+      ],
+      "kind": "support",
+      "shape": 34,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        0
+      ],
+      "kind": "support",
+      "shape": 35,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 36,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        5
+      ],
+      "kind": "support",
+      "shape": 37,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        17
+      ],
+      "kind": "support",
+      "shape": 38,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 39,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        22
+      ],
+      "kind": "support",
+      "shape": 40,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        0,
+        23
+      ],
+      "kind": "support",
+      "shape": 41,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        1,
+        0
+      ],
+      "kind": "coil",
+      "shape": 111,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        1,
+        4
+      ],
+      "kind": "coil",
+      "shape": 112,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        1,
+        18
+      ],
+      "kind": "coil",
+      "shape": 113,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        1,
+        22
+      ],
+      "kind": "coil",
+      "shape": 114,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        2,
+        0
+      ],
+      "kind": "coil",
+      "shape": 115,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        2,
+        4
+      ],
+      "kind": "coil",
+      "shape": 116,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        2,
+        18
+      ],
+      "kind": "coil",
+      "shape": 117,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        2,
+        22
+      ],
+      "kind": "coil",
+      "shape": 118,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        0
+      ],
+      "kind": "controller",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        4
+      ],
+      "kind": "coil",
+      "shape": 119,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        18
+      ],
+      "kind": "coil",
+      "shape": 120,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        3,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        0
+      ],
+      "kind": "controller",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        1
+      ],
+      "kind": "controller",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        4
+      ],
+      "kind": "coil",
+      "shape": 121,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        18
+      ],
+      "kind": "coil",
+      "shape": 122,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        21
+      ],
+      "kind": "thermal_port",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        4,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        0
+      ],
+      "kind": "coil",
+      "shape": 123,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        4
+      ],
+      "kind": "coil",
+      "shape": 124,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        18
+      ],
+      "kind": "coil",
+      "shape": 125,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        5,
+        22
+      ],
+      "kind": "coil",
+      "shape": 126,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        10,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        -1
+      ],
+      "kind": "support",
+      "shape": 42,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        0
+      ],
+      "kind": "support",
+      "shape": 43,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        4
+      ],
+      "kind": "support",
+      "shape": 44,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        5
+      ],
+      "kind": "support",
+      "shape": 45,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        17
+      ],
+      "kind": "support",
+      "shape": 46,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        18
+      ],
+      "kind": "support",
+      "shape": 47,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        22
+      ],
+      "kind": "support",
+      "shape": 48,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        0,
+        23
+      ],
+      "kind": "support",
+      "shape": 49,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        -1
+      ],
+      "kind": "coil",
+      "shape": 127,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        0
+      ],
+      "kind": "coil",
+      "shape": 128,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        4
+      ],
+      "kind": "coil",
+      "shape": 129,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        18
+      ],
+      "kind": "coil",
+      "shape": 130,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        22
+      ],
+      "kind": "coil",
+      "shape": 131,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        1,
+        23
+      ],
+      "kind": "coil",
+      "shape": 132,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        -1
+      ],
+      "kind": "coil",
+      "shape": 133,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        0
+      ],
+      "kind": "coil",
+      "shape": 134,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        4
+      ],
+      "kind": "coil",
+      "shape": 135,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        18
+      ],
+      "kind": "coil",
+      "shape": 136,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        22
+      ],
+      "kind": "coil",
+      "shape": 137,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        2,
+        23
+      ],
+      "kind": "coil",
+      "shape": 138,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        -1
+      ],
+      "kind": "coil",
+      "shape": 139,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        0
+      ],
+      "kind": "coil",
+      "shape": 140,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        4
+      ],
+      "kind": "coil",
+      "shape": 141,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        18
+      ],
+      "kind": "coil",
+      "shape": 142,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        22
+      ],
+      "kind": "coil",
+      "shape": 143,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        3,
+        23
+      ],
+      "kind": "coil",
+      "shape": 144,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        -1
+      ],
+      "kind": "coil",
+      "shape": 145,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        0
+      ],
+      "kind": "coil",
+      "shape": 146,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        4
+      ],
+      "kind": "coil",
+      "shape": 147,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        18
+      ],
+      "kind": "coil",
+      "shape": 148,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        22
+      ],
+      "kind": "coil",
+      "shape": 149,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        4,
+        23
+      ],
+      "kind": "coil",
+      "shape": 150,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        -1
+      ],
+      "kind": "coil",
+      "shape": 151,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        0
+      ],
+      "kind": "coil",
+      "shape": 152,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        4
+      ],
+      "kind": "coil",
+      "shape": 153,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        18
+      ],
+      "kind": "coil",
+      "shape": 154,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        22
+      ],
+      "kind": "coil",
+      "shape": 155,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        5,
+        23
+      ],
+      "kind": "coil",
+      "shape": 156,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        0
+      ],
+      "kind": "coil",
+      "shape": 157,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        4
+      ],
+      "kind": "coil",
+      "shape": 158,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        18
+      ],
+      "kind": "coil",
+      "shape": 159,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        6,
+        22
+      ],
+      "kind": "coil",
+      "shape": 160,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        0
+      ],
+      "kind": "coil",
+      "shape": 161,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        1
+      ],
+      "kind": "coil",
+      "shape": 162,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        2
+      ],
+      "kind": "coil",
+      "shape": 163,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        3
+      ],
+      "kind": "coil",
+      "shape": 164,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        19
+      ],
+      "kind": "coil",
+      "shape": 165,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        20
+      ],
+      "kind": "coil",
+      "shape": 166,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        21
+      ],
+      "kind": "coil",
+      "shape": 167,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        11,
+        7,
+        22
+      ],
+      "kind": "coil",
+      "shape": 168,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        -1
+      ],
+      "kind": "support",
+      "shape": 50,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        0
+      ],
+      "kind": "support",
+      "shape": 51,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 52,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        5
+      ],
+      "kind": "support",
+      "shape": 53,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        17
+      ],
+      "kind": "support",
+      "shape": 54,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 55,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        22
+      ],
+      "kind": "support",
+      "shape": 56,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        0,
+        23
+      ],
+      "kind": "support",
+      "shape": 57,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        1,
+        0
+      ],
+      "kind": "coil",
+      "shape": 169,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        1,
+        4
+      ],
+      "kind": "coil",
+      "shape": 170,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        1,
+        18
+      ],
+      "kind": "coil",
+      "shape": 171,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        1,
+        22
+      ],
+      "kind": "coil",
+      "shape": 172,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        2,
+        0
+      ],
+      "kind": "coil",
+      "shape": 173,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        2,
+        4
+      ],
+      "kind": "coil",
+      "shape": 174,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        2,
+        18
+      ],
+      "kind": "coil",
+      "shape": 175,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        2,
+        22
+      ],
+      "kind": "coil",
+      "shape": 176,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        0
+      ],
+      "kind": "igniter",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        4
+      ],
+      "kind": "coil",
+      "shape": 177,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        18
+      ],
+      "kind": "coil",
+      "shape": 178,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        3,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 4,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        0
+      ],
+      "kind": "igniter",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        4
+      ],
+      "kind": "coil",
+      "shape": 179,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        18
+      ],
+      "kind": "coil",
+      "shape": 180,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        4,
+        22
+      ],
+      "kind": "coil",
+      "shape": 181,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        0
+      ],
+      "kind": "coil",
+      "shape": 182,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        4
+      ],
+      "kind": "coil",
+      "shape": 183,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        18
+      ],
+      "kind": "coil",
+      "shape": 184,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        5,
+        22
+      ],
+      "kind": "coil",
+      "shape": 185,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        12,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        0
+      ],
+      "kind": "igniter",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        3,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 5,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        0
+      ],
+      "kind": "igniter",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        1
+      ],
+      "kind": "igniter",
+      "shape": 4,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        21
+      ],
+      "kind": "thermal_port",
+      "shape": 6,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        4,
+        22
+      ],
+      "kind": "thermal_port",
+      "shape": 7,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        13,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        14,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 58,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        0,
+        7
+      ],
+      "kind": "support",
+      "shape": 59,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        0,
+        15
+      ],
+      "kind": "support",
+      "shape": 60,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 61,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        1,
+        6
+      ],
+      "kind": "coil",
+      "shape": 186,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        1,
+        16
+      ],
+      "kind": "coil",
+      "shape": 187,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        2,
+        6
+      ],
+      "kind": "coil",
+      "shape": 188,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        2,
+        16
+      ],
+      "kind": "coil",
+      "shape": 189,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        6
+      ],
+      "kind": "coil",
+      "shape": 190,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        16
+      ],
+      "kind": "coil",
+      "shape": 191,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        3,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        6
+      ],
+      "kind": "coil",
+      "shape": 192,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        16
+      ],
+      "kind": "coil",
+      "shape": 193,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        4,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        6
+      ],
+      "kind": "coil",
+      "shape": 194,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        16
+      ],
+      "kind": "coil",
+      "shape": 195,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        5,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        1
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        15,
+        6,
+        21
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        5
+      ],
+      "kind": "support",
+      "shape": 62,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 63,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        7
+      ],
+      "kind": "support",
+      "shape": 64,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        15
+      ],
+      "kind": "support",
+      "shape": 65,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 66,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        0,
+        17
+      ],
+      "kind": "support",
+      "shape": 67,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        1,
+        6
+      ],
+      "kind": "coil",
+      "shape": 196,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        1,
+        7
+      ],
+      "kind": "coil",
+      "shape": 197,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        1,
+        15
+      ],
+      "kind": "coil",
+      "shape": 198,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        1,
+        16
+      ],
+      "kind": "coil",
+      "shape": 199,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        2,
+        6
+      ],
+      "kind": "coil",
+      "shape": 200,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        2,
+        7
+      ],
+      "kind": "coil",
+      "shape": 201,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        2,
+        15
+      ],
+      "kind": "coil",
+      "shape": 202,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        2,
+        16
+      ],
+      "kind": "coil",
+      "shape": 203,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        6
+      ],
+      "kind": "coil",
+      "shape": 204,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        7
+      ],
+      "kind": "coil",
+      "shape": 205,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        15
+      ],
+      "kind": "coil",
+      "shape": 206,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        16
+      ],
+      "kind": "coil",
+      "shape": 207,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        3,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        6
+      ],
+      "kind": "coil",
+      "shape": 208,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        7
+      ],
+      "kind": "coil",
+      "shape": 209,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        15
+      ],
+      "kind": "coil",
+      "shape": 210,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        16
+      ],
+      "kind": "coil",
+      "shape": 211,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        4,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        6
+      ],
+      "kind": "coil",
+      "shape": 212,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        7
+      ],
+      "kind": "coil",
+      "shape": 213,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        15
+      ],
+      "kind": "coil",
+      "shape": 214,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        16
+      ],
+      "kind": "coil",
+      "shape": 215,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        5,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        2
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        6
+      ],
+      "kind": "coil",
+      "shape": 216,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        16
+      ],
+      "kind": "coil",
+      "shape": 217,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        6,
+        20
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        7,
+        6
+      ],
+      "kind": "coil",
+      "shape": 218,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        16,
+        7,
+        16
+      ],
+      "kind": "coil",
+      "shape": 219,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        0,
+        6
+      ],
+      "kind": "support",
+      "shape": 68,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 69,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 70,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 71,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        0,
+        16
+      ],
+      "kind": "support",
+      "shape": 72,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        3,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        4,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        5,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        7,
+        5
+      ],
+      "kind": "coil",
+      "shape": 220,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        17,
+        7,
+        17
+      ],
+      "kind": "coil",
+      "shape": 221,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 73,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 74,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 75,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        1,
+        3
+      ],
+      "kind": "coil",
+      "shape": 222,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        1,
+        10
+      ],
+      "kind": "coil",
+      "shape": 223,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 224,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        1,
+        12
+      ],
+      "kind": "coil",
+      "shape": 225,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        1,
+        19
+      ],
+      "kind": "coil",
+      "shape": 226,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        2,
+        3
+      ],
+      "kind": "coil",
+      "shape": 227,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        2,
+        10
+      ],
+      "kind": "coil",
+      "shape": 228,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 229,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        2,
+        12
+      ],
+      "kind": "coil",
+      "shape": 230,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        2,
+        19
+      ],
+      "kind": "coil",
+      "shape": 231,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        3
+      ],
+      "kind": "coil",
+      "shape": 232,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        10
+      ],
+      "kind": "coil",
+      "shape": 233,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 234,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        12
+      ],
+      "kind": "coil",
+      "shape": 235,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        3,
+        19
+      ],
+      "kind": "coil",
+      "shape": 236,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        3
+      ],
+      "kind": "coil",
+      "shape": 237,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        10
+      ],
+      "kind": "coil",
+      "shape": 238,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 239,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        12
+      ],
+      "kind": "coil",
+      "shape": 240,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        4,
+        19
+      ],
+      "kind": "coil",
+      "shape": 241,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        3
+      ],
+      "kind": "coil",
+      "shape": 242,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        10
+      ],
+      "kind": "coil",
+      "shape": 243,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 244,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        12
+      ],
+      "kind": "coil",
+      "shape": 245,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        5,
+        19
+      ],
+      "kind": "coil",
+      "shape": 246,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        3
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        11
+      ],
+      "kind": "coil",
+      "shape": 247,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        6,
+        19
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        7,
+        4
+      ],
+      "kind": "coil",
+      "shape": 248,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        18,
+        7,
+        18
+      ],
+      "kind": "coil",
+      "shape": 249,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        2
+      ],
+      "kind": "support",
+      "shape": 76,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 77,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        4
+      ],
+      "kind": "support",
+      "shape": 78,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 79,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 80,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        18
+      ],
+      "kind": "support",
+      "shape": 81,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 82,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        0,
+        20
+      ],
+      "kind": "support",
+      "shape": 83,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        1,
+        3
+      ],
+      "kind": "coil",
+      "shape": 250,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        1,
+        4
+      ],
+      "kind": "coil",
+      "shape": 251,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        1,
+        18
+      ],
+      "kind": "coil",
+      "shape": 252,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        1,
+        19
+      ],
+      "kind": "coil",
+      "shape": 253,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        2,
+        3
+      ],
+      "kind": "coil",
+      "shape": 254,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        2,
+        4
+      ],
+      "kind": "coil",
+      "shape": 255,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        2,
+        18
+      ],
+      "kind": "coil",
+      "shape": 256,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        2,
+        19
+      ],
+      "kind": "coil",
+      "shape": 257,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        3
+      ],
+      "kind": "coil",
+      "shape": 258,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        4
+      ],
+      "kind": "coil",
+      "shape": 259,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        18
+      ],
+      "kind": "coil",
+      "shape": 260,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        3,
+        19
+      ],
+      "kind": "coil",
+      "shape": 261,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        3
+      ],
+      "kind": "coil",
+      "shape": 262,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        4
+      ],
+      "kind": "coil",
+      "shape": 263,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        18
+      ],
+      "kind": "coil",
+      "shape": 264,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        4,
+        19
+      ],
+      "kind": "coil",
+      "shape": 265,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        3
+      ],
+      "kind": "coil",
+      "shape": 266,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        4
+      ],
+      "kind": "coil",
+      "shape": 267,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        18
+      ],
+      "kind": "coil",
+      "shape": 268,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        5,
+        19
+      ],
+      "kind": "coil",
+      "shape": 269,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        3
+      ],
+      "kind": "coil",
+      "shape": 270,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        4
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        5
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        17
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        18
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        6,
+        19
+      ],
+      "kind": "coil",
+      "shape": 271,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        19,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 272,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        0,
+        3
+      ],
+      "kind": "support",
+      "shape": 84,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        0,
+        19
+      ],
+      "kind": "support",
+      "shape": 85,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        3,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        4,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        4,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        5,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        5,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        6
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        6,
+        16
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        20,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 273,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        3,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        10
+      ],
+      "kind": "injector",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        4,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        5,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        7
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        8
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        9
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        10
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        11
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        12
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        13
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        14
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        6,
+        15
+      ],
+      "kind": "chamber",
+      "shape": 0,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        21,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 274,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 86,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 87,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 88,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        1,
+        10
+      ],
+      "kind": "coil",
+      "shape": 275,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 276,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        1,
+        12
+      ],
+      "kind": "coil",
+      "shape": 277,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        2,
+        10
+      ],
+      "kind": "coil",
+      "shape": 278,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 279,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        2,
+        12
+      ],
+      "kind": "coil",
+      "shape": 280,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        3,
+        9
+      ],
+      "kind": "injector",
+      "shape": 1,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        3,
+        10
+      ],
+      "kind": "injector",
+      "shape": 2,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 281,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        3,
+        12
+      ],
+      "kind": "coil",
+      "shape": 282,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        4,
+        9
+      ],
+      "kind": "injector",
+      "shape": 3,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        4,
+        10
+      ],
+      "kind": "injector",
+      "shape": 4,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 283,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        4,
+        12
+      ],
+      "kind": "coil",
+      "shape": 284,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        5,
+        10
+      ],
+      "kind": "coil",
+      "shape": 285,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 286,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        5,
+        12
+      ],
+      "kind": "coil",
+      "shape": 287,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        6,
+        11
+      ],
+      "kind": "coil",
+      "shape": 288,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        22,
+        7,
+        11
+      ],
+      "kind": "coil",
+      "shape": 289,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        0,
+        10
+      ],
+      "kind": "support",
+      "shape": 89,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        0,
+        11
+      ],
+      "kind": "support",
+      "shape": 90,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        0,
+        12
+      ],
+      "kind": "support",
+      "shape": 91,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        1,
+        11
+      ],
+      "kind": "coil",
+      "shape": 290,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        2,
+        11
+      ],
+      "kind": "coil",
+      "shape": 291,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        3,
+        11
+      ],
+      "kind": "coil",
+      "shape": 292,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        4,
+        11
+      ],
+      "kind": "coil",
+      "shape": 293,
+      "facing": "north",
+      "formed": true
+    },
+    {
+      "pos": [
+        23,
+        5,
+        11
+      ],
+      "kind": "coil",
+      "shape": 294,
+      "facing": "north",
+      "formed": true
+    }
+  ],
+  "route": [
+    [
+      20.621303107750045,
+      4.8,
+      13.314339994749993
+    ],
+    [
+      19.23266739441367,
+      4.8,
+      16.6668031670823
+    ],
+    [
+      16.6668031670823,
+      4.8,
+      19.23266739441367
+    ],
+    [
+      13.314339994749993,
+      4.8,
+      20.621303107750045
+    ],
+    [
+      9.685660005250007,
+      4.8,
+      20.621303107750045
+    ],
+    [
+      6.333196832917698,
+      4.8,
+      19.23266739441367
+    ],
+    [
+      3.7673326055863274,
+      4.8,
+      16.6668031670823
+    ],
+    [
+      2.378696892249957,
+      4.8,
+      13.314339994749993
+    ],
+    [
+      2.378696892249957,
+      4.8,
+      9.685660005250007
+    ],
+    [
+      3.7673326055863283,
+      4.8,
+      6.333196832917698
+    ],
+    [
+      6.333196832917699,
+      4.8,
+      3.7673326055863283
+    ],
+    [
+      9.685660005250003,
+      4.8,
+      2.378696892249957
+    ],
+    [
+      13.314339994749993,
+      4.8,
+      2.378696892249957
+    ],
+    [
+      16.666803167082296,
+      4.8,
+      3.7673326055863265
+    ],
+    [
+      19.23266739441367,
+      4.8,
+      6.333196832917699
+    ],
+    [
+      20.621303107750045,
+      4.8,
+      9.685660005250003
+    ]
+  ],
+  "bounds": {
+    "min": [
+      -1,
+      0,
+      -1
+    ],
+    "max": [
+      25,
+      8,
+      25
+    ]
+  },
+  "counts": {
+    "support": 92,
+    "coil": 295,
+    "chamber": 1,
+    "controller": 4,
+    "thermal_port": 8,
+    "igniter": 5,
+    "injector": 5
+  },
+  "visual_only": true
+}

@@ -4,8 +4,6 @@ navigation:
   position: 100
 item_ids:
 - essenceindustry:reactor_casing
-- essenceindustry:reactor_casing
-- essenceindustry:reactor_glass
 - essenceindustry:reactor_glass
 - essenceindustry:reactor_fuel_assembly
 - essenceindustry:reactor_actuator

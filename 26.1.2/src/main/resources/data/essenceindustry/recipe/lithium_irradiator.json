@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "RMR",
+    "PCP"
+  ],
+  "key": {
+    "P": "essenceindustry:reactor_casing",
+    "C": "essenceindustry:industrial_control_circuit",
+    "R": "minecraft:redstone_block",
+    "M": "essenceindustry:reactor_reflector"
+  },
+  "result": {
+    "id": "essenceindustry:lithium_irradiator"
+  }
+}

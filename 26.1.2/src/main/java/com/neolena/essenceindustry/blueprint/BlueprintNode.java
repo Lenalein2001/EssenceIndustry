@@ -17,8 +17,9 @@ public final class BlueprintNode implements IInWorldGridNodeHost {
   e.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,com.neolena.essenceindustry.nuclear.NuclearReactor.TILE.get(),(t,c)->endpoint(t));
   e.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,com.neolena.essenceindustry.nuclear.NuclearFuels.TILE.get(),(t,c)->endpoint(t));
   e.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,com.neolena.essenceindustry.nuclear.SteamTurbine.TILE.get(),(t,c)->endpoint(t));
+  e.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,com.neolena.essenceindustry.fusion.FusionReactor.TILE.get(),(t,c)->endpoint(t));
  });}
- private static BlueprintNode endpoint(BlockEntity t){if(t.getLevel()==null||t.getLevel().isClientSide())return new BlueprintNode(t);return NODES.computeIfAbsent(t,BlueprintNode::new);}
+ public static BlueprintNode endpoint(BlockEntity t){if(t.getLevel()==null||t.getLevel().isClientSide())return new BlueprintNode(t);return NODES.computeIfAbsent(t,BlueprintNode::new);}
  public static void start(BlockEntity host){if(!(host instanceof com.neolena.essenceindustry.nuclear.NuclearHost)||host.getLevel()==null||host.getLevel().isClientSide())return;endpoint(host).start();}
  private void start(){if(queued||created)return;
   managed=GridHelper.createManagedNode(host,new IGridNodeListener<BlockEntity>(){public void onSaveChanges(BlockEntity h,IGridNode n){save();}}).setTagName("constructionNode").setInWorldNode(true).setVisualRepresentation(host.getBlockState().getBlock()).setIdlePowerUsage(.25).setFlags(GridFlags.REQUIRE_CHANNEL);

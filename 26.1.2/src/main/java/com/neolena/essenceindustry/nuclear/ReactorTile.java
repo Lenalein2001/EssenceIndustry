@@ -32,7 +32,7 @@ public final class ReactorTile extends BlockEntity implements NuclearHost {
   static final Codec<Saved> CODEC=RecordCodecBuilder.create(i->i.group(Codec.intRange(1,2).fieldOf("version").forGetter(Saved::version),ReactorCore.State.CODEC.fieldOf("core").forGetter(Saved::core),ItemStack.OPTIONAL_CODEC.listOf().fieldOf("items").forGetter(Saved::items),Codec.intRange(5,64).fieldOf("width").forGetter(Saved::width),Codec.intRange(5,64).fieldOf("depth").forGetter(Saved::depth),Codec.intRange(5,64).fieldOf("height").forGetter(Saved::height),Codec.intRange(0,ReactorSteam.MAX_TANK).fieldOf("water").forGetter(Saved::water),Codec.intRange(0,8000).fieldOf("returned").forGetter(Saved::returned),Codec.intRange(0,ReactorSteam.MAX_TANK).optionalFieldOf("steam",0).forGetter(Saved::steam),Codec.intRange(0,ReactorSteam.MAX_CREDIT).optionalFieldOf("steamCredit",0).forGetter(Saved::credit),Codec.BOOL.optionalFieldOf("activeCooling",false).forGetter(Saved::active)).apply(i,Saved::new));
  }
  private record Ledger(ReactorCore.State core,int water,int returned,int steam,int credit){}
- private ReactorCore.State core=ReactorCore.State.empty();private int water,returned,steam,steamCredit;private boolean activeCooling;private long production;
+ private ReactorCore.State core=ReactorCore.State.empty();private int water,returned,steam,steamCredit,ventedSteam;private boolean activeCooling;private long production;
  private int width=5,depth=5,height=5,fuelSegments=0,waterInputs,steamOutputs,moderated,reflected,status=ReactorCore.Status.UNFORMED.ordinal();
  private boolean formed,running,unloaded,dirty=true,checking,working,actuatorMissing,visualDirty=true,coldVisualReset=true;private int lastFuel=-1,lastLevel=-1,lastRods=-1,visualRods=50,visualResetCursor=-1;private boolean lastRunning;
  private long nextAudit,nextSync;private int energyCursor,wasteCursor,waterCursor;private String issue="Build the shell and columns; open the guide for a starter layout";private Dynamic<?> recovery;
@@ -44,6 +44,7 @@ public final class ReactorTile extends BlockEntity implements NuclearHost {
  public ReactorCore.State core(){return core;}public ItemStacksResourceHandler inventory(){return inventory;}
  public int width(){return width;}public int depth(){return depth;}public int height(){return height;}public int fuelSegments(){return fuelSegments;}public boolean running(){return running;}public int statusCode(){return recovery==null?status:ReactorCore.Status.RECOVERY_REQUIRED.ordinal();}public Component issue(){return Component.literal(recovery!=null?"Stored data needs recovery; contents are preserved":checking?"Checking structure...":activeCooling&&formed&&waterInputs==0?"Add a Fluid Port in Input mode to a shell face":activeCooling&&formed&&steamOutputs==0?"Add a Fluid Port in Output mode to a shell face":issue);}
  public int steam(){return steam;}public int fluidCapacity(){return ReactorSteam.capacity(fuelSegments);}public boolean activeCooling(){return activeCooling;}public long production(){return production;}public int steamCredit(){return steamCredit;}
+ public int ventedSteam(){return formed()&&activeCooling?ventedSteam:0;}
  public boolean canSwitchMode(){return !core.enabled()&&steam==0&&returned==0&&core.energy()<=rules().energyCapacity()-steamCredit;}
  public int water(){return water;}public int returnedWater(){return returned;}public int waterInputPorts(){return waterInputs;}public int steamOutputPorts(){return steamOutputs;}
  public int controlColumnCount(){return controlColumns.size();}
@@ -91,12 +92,14 @@ public final class ReactorTile extends BlockEntity implements NuclearHost {
    working=true;boolean operable=formed&&!dirty&&!level.hasNeighborSignal(worldPosition);var limits=rules();
    if(operable){solidify();loadFuel(limits);}
    boolean blocked=ReactorCore.wasteOffer(core).count()>0&&!wasteFits();
-   production=0;
+   production=0;ventedSteam=0;
    try(var tx=Transaction.openRoot()){journal.updateSnapshots(tx);
-    if(activeCooling){var result=ReactorSteam.tick(core,limits,Math.max(1,fuelSegments),operable&&returned==0&&waterInputs>0&&steamOutputs>0,blocked,water,steam,steamCredit);core=result.core();steam=result.steam();steamCredit=result.credit();water-=result.produced();production=result.produced();running=result.status()==ReactorCore.Status.RUNNING;status=returned>0?ReactorCore.Status.LEGACY_COOLANT.ordinal():result.status().ordinal();if(operable&&returned==0&&!core.tripped()&&(waterInputs==0||steamOutputs==0))status=(!core.enabled()?ReactorCore.Status.OFF:core.rods()==100?ReactorCore.Status.RODS_INSERTED:waterInputs==0?ReactorCore.Status.WATER_INPUT_MISSING:ReactorCore.Status.STEAM_OUTPUT_MISSING).ordinal();}
+    if(activeCooling){var result=ReactorSteam.tick(core,limits,Math.max(1,fuelSegments),operable&&returned==0&&waterInputs>0&&steamOutputs>0,blocked,water,steam,steamCredit);core=result.core();steam=result.steam();steamCredit=result.credit();water-=result.produced();production=result.produced();ventedSteam=Math.min(result.produced(),result.vented());running=result.status()==ReactorCore.Status.RUNNING;status=returned>0?ReactorCore.Status.LEGACY_COOLANT.ordinal():result.status().ordinal();if(operable&&returned==0&&!core.tripped()&&(waterInputs==0||steamOutputs==0))status=(!core.enabled()?ReactorCore.Status.OFF:core.rods()==100?ReactorCore.Status.RODS_INSERTED:waterInputs==0?ReactorCore.Status.WATER_INPUT_MISSING:ReactorCore.Status.STEAM_OUTPUT_MISSING).ordinal();}
     else{var result=ReactorCore.tick(core,limits,Math.max(1,fuelSegments),operable,blocked,0);core=result.state();production=result.generatedFE();running=result.working();status=result.status().ordinal();}
     if(!formed&&actuatorMissing&&!checking)status=ReactorCore.Status.ACTUATOR_MISSING.ordinal();
-    if(formed&&!dirty&&level.hasNeighborSignal(worldPosition))status=ReactorCore.Status.REDSTONE_PAUSED.ordinal();tx.commit();}
+    if(core.tripped())status=ReactorCore.Status.THERMAL_TRIP.ordinal();
+    else if(formed&&!dirty&&level.hasNeighborSignal(worldPosition))status=ReactorCore.Status.REDSTONE_PAUSED.ordinal();
+    tx.commit();}
    working=false;
    if(formed&&!dirty){NuclearPortTile.pull(level,ports);pushEnergy();pushWater();if(level.getGameTime()%5==0)pushWaste();}
    if(visualDirty||running!=lastRunning||fuelIndex()!=lastFuel||fuelLevel()!=lastLevel||core.rods()!=lastRods)applyVisuals();

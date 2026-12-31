@@ -6,6 +6,13 @@
       "crop": "essenceindustry:unobtainium"
     },
     {
+      "type": "neoforge:not",
+      "value": {
+        "type": "mysticalagriculture:crop_enabled",
+        "crop": "allthemodium:unobtainium"
+      }
+    },
+    {
       "type": "neoforge:registered",
       "value": "allthemodium:unobtainium_ingot"
     }

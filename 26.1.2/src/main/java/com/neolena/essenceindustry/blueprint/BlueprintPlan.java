@@ -1,5 +1,6 @@
 package com.neolena.essenceindustry.blueprint;
 import com.neolena.essenceindustry.nuclear.*;
+import com.neolena.essenceindustry.fusion.FusionLayout;
 import com.neolena.essenceindustry.array.*;
 import net.minecraft.core.*;
 import net.minecraft.world.level.block.*;
@@ -9,13 +10,31 @@ import java.util.*;
 /** Pure shared recipe for material accounting, layer preview and actual placement. */
 public final class BlueprintPlan {
  public record Cell(BlockPos local,BlockState state){}
- public static int maximum(int kind,int axis){if(kind==1&&!net.neoforged.fml.ModList.get().isLoaded("ae2"))return 5;if(kind==1)return switch(axis){case 0->ArrayConfig.maxWidth();case 1->ArrayConfig.maxDepth();default->ArrayConfig.maxHeight();};return switch(axis){case 0->ReactorConfig.maxWidth();case 1->ReactorConfig.maxDepth();default->ReactorConfig.maxHeight();};}
+ public static final int STELLARATOR_KIND=7,STELLARATOR_WIDTH=39,STELLARATOR_DEPTH=40,STELLARATOR_HEIGHT=15;
+ private static final BlockPos STELLARATOR_MIN=new BlockPos(2,0,-3);
+ public static int maximum(int kind,int axis){if(kind==STELLARATOR_KIND)return switch(axis){case 0->STELLARATOR_WIDTH;case 1->STELLARATOR_DEPTH;default->STELLARATOR_HEIGHT;};if(kind==6)return axis==2?9:27;if(kind==1&&!net.neoforged.fml.ModList.get().isLoaded("ae2"))return 5;if(kind==1)return switch(axis){case 0->ArrayConfig.maxWidth();case 1->ArrayConfig.maxDepth();default->ArrayConfig.maxHeight();};return switch(axis){case 0->ReactorConfig.maxWidth();case 1->ReactorConfig.maxDepth();default->ReactorConfig.maxHeight();};}
  public static String machine(int kind){return switch(kind){case 2->"fuel_enricher";case 3->"fuel_reprocessor";case 4->"fuel_fabricator";default->"";};}
- public static BlockPos position(BlockPos anchor,Direction face,BlueprintSettings s,BlockPos local){return s.kind()==1?ArrayLayout.position(anchor,face,local.getX(),local.getY(),local.getZ()):NuclearLayout.pos(anchor,face,s.width(),local.getX(),local.getY(),local.getZ());}
+ public static BlockPos position(BlockPos anchor,Direction face,BlueprintSettings s,BlockPos local){return switch(s.kind()){
+  case STELLARATOR_KIND->FusionLayout.stellaratorPosition(anchor,face,local.offset(STELLARATOR_MIN));
+  case 6->FusionLayout.position(anchor,face,local.offset(-1,0,-1));
+  case 1->ArrayLayout.position(anchor,face,local.getX(),local.getY(),local.getZ());
+  default->NuclearLayout.pos(anchor,face,s.width(),local.getX(),local.getY(),local.getZ());
+ };}
  public static List<Cell> create(BlueprintSettings s,Direction facing){return create(s,facing,null);}
  /** Empty drafts can be previewed; the worker separately requires at least one fuel column. */
  public static List<Cell> create(BlueprintSettings s,Direction facing,ReactorCoreDesign design){
   if(design!=null&&(s.kind()!=0||design.width()!=s.width()||design.depth()!=s.depth()))throw new IllegalArgumentException("Core footprint dimensions do not match the reactor plan");
+  if(s.kind()==6){
+   if(s.width()!=27||s.depth()!=27||s.height()!=9)throw new IllegalArgumentException("Tokamak layout dimensions");
+   // Only occupied members are planned: the open center is never cleared or supplied.
+   return FusionLayout.cells().stream().map(c->new Cell(c.pos().offset(1,0,1),FusionLayout.state(c,facing))).toList();
+  }
+  if(s.kind()==STELLARATOR_KIND){
+   if(s.width()!=STELLARATOR_WIDTH||s.depth()!=STELLARATOR_DEPTH||s.height()!=STELLARATOR_HEIGHT)
+    throw new IllegalArgumentException("Stellarator layout dimensions");
+   // Leave the courtyard, access aisles and other nonmembers alone.
+   return FusionLayout.stellaratorCells().stream().map(c->new Cell(c.pos().subtract(STELLARATOR_MIN),FusionLayout.stellaratorState(c,facing))).toList();
+  }
   if(s.kind()==5)return TurbineLayout.create(s,facing);if(s.kind()==1&&!net.neoforged.fml.ModList.get().isLoaded("ae2"))throw new IllegalArgumentException("Array requires AE2");
   if(s.fixed()){var layout=FuelPlantLayout.get(machine(s.kind()));if(s.width()!=layout.width()||s.depth()!=layout.depth()||s.height()!=layout.height())throw new IllegalArgumentException("Fixed layout dimensions");var map=new HashMap<BlockPos,BlockState>();for(var cell:layout.cells()){
     var pos=cell.local();var state=FuelPlantLayout.state(machine(s.kind()),cell,facing,false);

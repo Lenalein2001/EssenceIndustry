@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "ambientocclusion": true, "render_type": "neoforge:cutout", "textures": {"particle": "essenceindustry:block/tokamak/steel"}, "elements": []}

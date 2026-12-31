@@ -66,8 +66,9 @@ public final class TurbineTile extends BlockEntity implements NuclearHost {
   if(!loaded()){dirty=true;generation=0;flow=0;issue="Waiting for turbine chunks";if(level.getGameTime()%5==0)sync();return;}
   if(dirty&&!formed)ControllerPlacement.discoverWall(this,facing(),width(),height(),width()/2,s->Set.of("casing","pressure_panel","frame","glass","roof_window").contains(NuclearReactor.kind(s))||NuclearReactor.PORTS.contains(NuclearReactor.kind(s))||SteamTurbine.kind(s).equals("controller")||SteamTurbine.kind(s).equals("condenser"));register();
   if(dirty||level.getGameTime()>=audit)validate();
-  var result=TurbineCore.tick(core,rules,formed(),enabled&&!level.hasNeighborSignal(worldPosition),engaged,target,throttle);core=result.state();rpm=result.rpm();generation=result.generated();flow=result.consumed();phase=(phase+TurbineCore.degreesPerTick(rpm))%360;phaseTick=level.getGameTime();setChanged();
-  if(formed()){issue=flow>0?"Running":rpm>1?"Coasting":!enabled?"Steam valve closed":core.steam()==0?"Waiting for steam":core.energy()==TurbineCore.CAPACITY?"Energy buffer full":"At target speed";NuclearPortTile.pull(level,ports);push();}
+  boolean powered=level.hasNeighborSignal(worldPosition);
+  var result=TurbineCore.tick(core,rules,formed(),enabled&&!powered,engaged,target,throttle);core=result.state();rpm=result.rpm();generation=result.generated();flow=result.consumed();phase=(phase+TurbineCore.degreesPerTick(rpm))%360;phaseTick=level.getGameTime();setChanged();
+  if(formed()){issue=TurbineCore.operatingIssue(result,enabled,powered,engaged,throttle);NuclearPortTile.pull(level,ports);push();}
   if(lit!=(formed()&&rpm>1)){lit=formed()&&rpm>1;for(var p:parts){String k=SteamTurbine.kind(level.getBlockState(p));if(k.equals("light")||k.equals("controller")){var s=NuclearVisualUpdates.state(level,p);NuclearVisualUpdates.set(level,p,s.setValue(NuclearPart.POWERED,lit));}}}if(level.getGameTime()%5==0)sync();
  }
  private void replace(double k,long e,int s,int w,TransactionContext tx){journal.updateSnapshots(tx);core=new TurbineCore.State(k,e,s,w);}

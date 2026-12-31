@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "SAS",
+    "GCG"
+  ],
+  "key": {
+    "G": "minecraft:tinted_glass",
+    "C": "essenceindustry:tokamak_chamber",
+    "S": "essenceindustry:reactor_casing",
+    "A": "essenceindustry:quantum_alloy"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_chamber",
+    "count": 16
+  }
+}

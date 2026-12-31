@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QFQ",
+    "TCT",
+    "SAS"
+  ],
+  "key": {
+    "Q": "essenceindustry:quantum_circuit",
+    "F": "essenceindustry:field_control_processor",
+    "T": "essenceindustry:stellarator_chamber",
+    "C": "essenceindustry:quantum_core",
+    "S": "essenceindustry:stellarator_coil",
+    "A": "essenceindustry:quantum_alloy"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_controller",
+    "count": 1
+  }
+}

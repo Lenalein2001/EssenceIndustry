@@ -1,0 +1,28 @@
+{
+  "type": "essenceindustry:process",
+  "version": 1,
+  "machine": "essenceindustry:isotope_separator",
+  "duration": 200,
+  "energy": 400000,
+  "inputs": [
+    {
+      "exact": {
+        "fluid": {
+          "id": "minecraft:water"
+        }
+      },
+      "amount": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "resource": {
+        "fluid": {
+          "id": "essenceindustry:deuterium"
+        }
+      },
+      "amount": 10
+    }
+  ],
+  "requirements": []
+}

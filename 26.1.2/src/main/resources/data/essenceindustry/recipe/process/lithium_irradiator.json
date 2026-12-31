@@ -1,0 +1,30 @@
+{
+  "type": "essenceindustry:process",
+  "version": 1,
+  "machine": "essenceindustry:lithium_irradiator",
+  "duration": 400,
+  "energy": 0,
+  "inputs": [
+    {
+      "exact": {
+        "item": {
+          "id": "essenceindustry:lithium_feedstock"
+        }
+      },
+      "amount": 1
+    }
+  ],
+  "outputs": [
+    {
+      "resource": {
+        "fluid": {
+          "id": "essenceindustry:tritium"
+        }
+      },
+      "amount": 1000
+    }
+  ],
+  "requirements": [
+    "operating_fission"
+  ]
+}

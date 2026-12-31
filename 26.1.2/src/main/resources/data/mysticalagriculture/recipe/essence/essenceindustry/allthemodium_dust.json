@@ -6,6 +6,13 @@
       "crop": "essenceindustry:allthemodium"
     },
     {
+      "type": "neoforge:not",
+      "value": {
+        "type": "mysticalagriculture:crop_enabled",
+        "crop": "allthemodium:allthemodium"
+      }
+    },
+    {
       "type": "neoforge:registered",
       "value": "allthemodium:allthemodium_dust"
     }

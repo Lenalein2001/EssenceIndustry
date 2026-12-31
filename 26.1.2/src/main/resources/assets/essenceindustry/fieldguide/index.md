@@ -17,6 +17,7 @@ Build larger processing systems, prepare reactor fuel, and power your machinery.
 - [Start and control a reactor](reactor.md)
 - [Calculate fuel use, rod insertion and neighbour bonuses](reactor_calculations.md)
 - [Generate power with a steam turbine](turbine.md)
+- [Build and fuel a tokamak](fusion.md)
 - [Follow the fuel cycle](nuclear_fuels.md)
 - [Build an enrichment plant](fuel_enricher.md)
 - [Build a reprocessing plant](fuel_reprocessor.md)

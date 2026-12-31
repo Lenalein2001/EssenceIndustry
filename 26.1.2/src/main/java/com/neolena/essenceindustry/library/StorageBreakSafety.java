@@ -26,6 +26,7 @@ public final class StorageBreakSafety {
         return true;
     }
     public static boolean protectedFromExplosion(BlockEntity tile) {
+        if(tile==null)return false;
         if(tile instanceof com.neolena.essenceindustry.nuclear.ReactorTile reactor)return reactor.hasContents() || !reactor.safeToMove();
         if (ModList.get().isLoaded("ae2") && tile instanceof com.neolena.essenceindustry.array.ArrayTile array) return !array.empty();
         if(tile instanceof com.neolena.essenceindustry.simulation.CropSimulationTile simulator)return simulator.quarantined() || !simulator.safeToMove();
@@ -35,6 +36,18 @@ public final class StorageBreakSafety {
         if (tile instanceof com.neolena.essenceindustry.essence.EssenceConverterTile converter) return converter.quarantined() || !converter.safeToMove() || java.util.stream.IntStream.range(0,6).anyMatch(i -> converter.inventory().getAmountAsLong(i)>0);
         return ModList.get().isLoaded("pylons") && com.neolena.essenceindustry.compat.pylons.EnhancedHarvestingPylonBlock.protectedRecovery(tile);
     }
-    private static void exploding(ExplosionEvent.Detonate event) { event.getAffectedBlocks().removeIf(pos -> protectedFromExplosion(event.getLevel().getBlockEntity(pos))); }
+    private static final ThreadLocal<ExplosionEvent.Detonate> STORAGE_FILTERED = new ThreadLocal<>();
+    /** The caller prefiltered storage, pending tiles and unknown tile data; a verified
+     * colour-only flower may remain. The caller must ignore listener-added positions. */
+    public static void postStorageFiltered(ExplosionEvent.Detonate event) {
+        var previous=STORAGE_FILTERED.get();
+        STORAGE_FILTERED.set(event);
+        try{NeoForge.EVENT_BUS.post(event);}
+        finally{if(previous==null)STORAGE_FILTERED.remove();else STORAGE_FILTERED.set(previous);}
+    }
+    private static void exploding(ExplosionEvent.Detonate event) {
+        if(STORAGE_FILTERED.get()!=event)
+            event.getAffectedBlocks().removeIf(pos -> protectedFromExplosion(event.getLevel().getBlockEntity(pos)));
+    }
     private StorageBreakSafety() {}
 }

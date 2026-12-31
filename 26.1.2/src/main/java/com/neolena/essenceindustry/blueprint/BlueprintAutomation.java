@@ -32,7 +32,11 @@ public final class BlueprintAutomation {
  public static void unloaded(BlockEntity host){var work=JOBS.remove(host);if(work!=null)work.shutdown();if(net.neoforged.fml.ModList.get().isLoaded("ae2"))BlueprintNode.stop(host);}
  static void watch(BlueprintWork work,Level level,BlockPos min,BlockPos max){unwatch(work);var index=WATCHES.computeIfAbsent(level,k->new HashMap<>());for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)index.computeIfAbsent(ChunkPos.pack(x,z),k->new HashSet<>()).add(work);}
  static void unwatch(BlueprintWork work){for(var index:WATCHES.values()){index.values().removeIf(set->{set.remove(work);return set.isEmpty();});}}
- public static void changed(Level level,BlockPos pos,BlockState before,BlockState after){if(level.isClientSide()||before==null||BlueprintWork.matches(before,after))return;var set=WATCHES.getOrDefault(level,Map.of()).get(ChunkPos.pack(pos));if(set!=null)for(var work:List.copyOf(set))work.worldChanged(pos);}
+ public static void changed(Level level,BlockPos pos,BlockState before,BlockState after){
+  if(level.isClientSide()||before==null||WATCHES.isEmpty())return;
+  var set=WATCHES.getOrDefault(level,Map.of()).get(ChunkPos.pack(pos));
+  if(set!=null&&!BlueprintWork.matches(before,after))for(var work:List.copyOf(set))work.worldChanged(pos);
+ }
  public static void tick(){var jobs=List.copyOf(JOBS.values());int checks=2048,blocks=32;for(int n=0;n<jobs.size();n++){var work=jobs.get(Math.floorMod(cursor+n,jobs.size()));var used=work.tick(Math.min(256,checks),Math.min(8,blocks));checks-=used[0];blocks-=used[1];if(used[0]+used[1]>0)work.persist();}if(!jobs.isEmpty())cursor=Math.floorMod(cursor+1,jobs.size());}
  public static void clear(){for(var host:List.copyOf(JOBS.keySet()))unloaded(host);WATCHES.clear();cursor=0;}
  private BlueprintAutomation(){}

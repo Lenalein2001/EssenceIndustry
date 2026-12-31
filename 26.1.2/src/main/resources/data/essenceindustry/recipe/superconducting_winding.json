@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CWC",
+    "WQW",
+    "CWC"
+  ],
+  "key": {
+    "C": "minecraft:copper_block",
+    "W": "essenceindustry:induction_winding",
+    "Q": "essenceindustry:quantum_alloy"
+  },
+  "result": {
+    "id": "essenceindustry:superconducting_winding",
+    "count": 4
+  }
+}

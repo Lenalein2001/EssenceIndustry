@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lithium"
+      }
+    }
+  ],
+  "ingredients": [
+    "#c:ingots/lithium"
+  ],
+  "result": {
+    "id": "essenceindustry:lithium_feedstock"
+  }
+}

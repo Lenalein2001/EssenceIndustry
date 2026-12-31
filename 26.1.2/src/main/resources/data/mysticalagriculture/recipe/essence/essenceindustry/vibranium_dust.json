@@ -6,6 +6,13 @@
       "crop": "essenceindustry:vibranium"
     },
     {
+      "type": "neoforge:not",
+      "value": {
+        "type": "mysticalagriculture:crop_enabled",
+        "crop": "allthemodium:vibranium"
+      }
+    },
+    {
       "type": "neoforge:registered",
       "value": "allthemodium:vibranium_dust"
     }

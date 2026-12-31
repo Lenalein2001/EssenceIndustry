@@ -24,7 +24,10 @@ import org.joml.Vector3f;
 
 /** Approved Cherenkov flow bands, driven only by synchronized running reactors. */
 public final class ReactorEffects {
-    private static final Identifier FLOW = Identifier.parse("essenceindustry:textures/block/reactor/flow.png");
+    private static final int[] FUEL_COLORS={0xC6E86A,0x79F0A3,0xFF754B,0xF5C45A,0x72D9EF,0xC56CFF};
+    private static final double[][] FUEL_ROD_CENTERS={{5.25,5.25},{5.25,10.75},{10.75,5.25},{10.75,10.75}};
+    private static final Identifier SKIN = Identifier.parse("essenceindustry:textures/block/reactor/fuel_skin.png");
+    private static final Identifier FLOW = Identifier.parse("essenceindustry:textures/block/reactor/cherenkov.png");
     private static final ContextKey<View> VIEW = new ContextKey<>(Identifier.parse("essenceindustry:reactor_flow"));
     private static final int MAX_COLUMNS = 8;
     private static final int SEGMENTS = 12;
@@ -47,7 +50,8 @@ public final class ReactorEffects {
         int top() { return bottom() + height; }
         AABB bounds() { return new AABB(x() + .02, bottom(), z() + .02, x() + .98, top(), z() + .98); }
     }
-    private record View(List<Column> columns, Vec3 camera, double time) {}
+    private record LitColumn(Column path, int color, int alpha) {}
+    private record View(List<LitColumn> columns, Vec3 camera, double time) {}
 
     static {
         for (int i = 0; i <= SEGMENTS; i++) {
@@ -91,14 +95,20 @@ public final class ReactorEffects {
             lastSnapshot = tick;
             snapshotCamera = camera;
         }
-        var visible = new ArrayList<Column>(MAX_COLUMNS);
+        var visible = new ArrayList<LitColumn>(MAX_COLUMNS);
         // At most eight synchronized owners and chunk checks; no block-volume scan per frame.
         for (var column : columns) {
             if (column.owner.isRemoved() || column.owner.getLevel() != level || !column.owner.running()
                     || !level.hasChunkAt(column.base) || distanceSquared(column, camera) > RANGE_SQUARED) continue;
-            if (event.getFrustum().isVisible(column.bounds())) visible.add(column);
+            if (!event.getFrustum().isVisible(column.bounds())) continue;
+            var state=level.getBlockState(column.base);
+            if(!state.hasProperty(NuclearPart.FUEL) || !state.hasProperty(NuclearPart.FUEL_STATE)
+                    || !state.hasProperty(NuclearPart.POWERED) || !state.getValue(NuclearPart.POWERED)) continue;
+            int index=state.getValue(NuclearPart.FUEL);
+            int spent=state.getValue(NuclearPart.FUEL_STATE);
+            visible.add(new LitColumn(column,FUEL_COLORS[index],211-34*spent));
         }
-        visible.sort(Comparator.comparingDouble((Column column) -> distanceSquared(column, camera)).reversed());
+        visible.sort(Comparator.comparingDouble((LitColumn column) -> distanceSquared(column.path, camera)).reversed());
         event.getRenderState().setRenderData(VIEW, new View(List.copyOf(visible), camera, time));
     }
 
@@ -140,50 +150,63 @@ public final class ReactorEffects {
         var stack = event.getPoseStack();
         stack.pushPose();
         stack.translate(-view.camera.x, -view.camera.y, -view.camera.z);
-        event.getSubmitNodeCollector().submitCustomGeometry(stack, RenderTypes.entityTranslucent(FLOW),
+        event.getSubmitNodeCollector().submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(SKIN,false),
+                (pose, vertices) -> {for(var fuel:view.columns)drawFuel(fuel,pose,vertices);});
+        event.getSubmitNodeCollector().submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(FLOW,false),
                 (pose, vertices) -> draw(view, pose, vertices));
         stack.popPose();
     }
 
     private static void draw(View view, PoseStack.Pose pose, VertexConsumer vertices) {
         var normal = new Vector3f();
-        for (var column : view.columns) {
+        for (var fuel : view.columns) {
+            var column=fuel.path;
             double cameraX = view.camera.x - column.x() - .5;
             double cameraZ = view.camera.z - column.z() - .5;
             double cameraLength = Math.sqrt(cameraX * cameraX + cameraZ * cameraZ);
             if (cameraLength < .00001) { cameraX = 0; cameraZ = -1; }
             else { cameraX /= cameraLength; cameraZ /= cameraLength; }
             double span = column.height - .4;
-            double phase = view.time * .035 / span + (column.x() + column.z()) * .035;
+            double phase = view.time * .035 / span + column.x() * .113 + column.z() * .071;
             int bands = column.height >= 6 ? 2 : 1;
-            for (int band = 0; band < bands; band++) {
+            // A diffuse blue base persists between crests while the column is running.
+            for (int band = -1; band < bands; band++) {
+                boolean base=band<0;
                 double progress = phase + (double) band / bands;
                 progress -= Math.floor(progress);
-                double halfHeight = Math.min(.7, column.height * .14);
+                if(base)progress=.5;
+                double halfHeight = base?span*.5:Math.min(1.05, column.height * .24);
                 double centerY = column.bottom() + .2 + progress * span;
                 double fade = Math.min(1, Math.min(progress, 1 - progress) * span / (halfHeight * 1.5));
                 fade = fade * fade * (3 - 2 * fade);
-                int alpha = (int) Math.round(112 * fade);
+                int alpha = (int)Math.round((base?65:166*fade)*fuel.alpha/211.);
                 if (alpha < 1) continue;
-                double bottom = Math.max(column.bottom() + .2, centerY - halfHeight);
-                double top = Math.min(column.top() - .2, centerY + halfHeight);
-                float vBottom = (float) ((bottom - centerY + halfHeight) / (2 * halfHeight));
-                float vTop = (float) ((top - centerY + halfHeight) / (2 * halfHeight));
-                int color = (alpha << 24) | 0x91DFFF;
+                double drift = view.time * .052 + (column.x() - column.z()) * .57 + band * Math.PI;
                 for (int segment = 0; segment < SEGMENTS; segment++) {
                     double midX = (COS[segment] + COS[segment + 1]) * .5;
                     double midZ = (SIN[segment] + SIN[segment + 1]) * .5;
                     if (midX * cameraX + midZ * cameraZ < 0) continue;
                     double length = Math.sqrt(midX * midX + midZ * midZ);
                     pose.transformNormal((float) (midX / length), 0, (float) (midZ / length), normal);
-                    float x1 = (float) (column.x() + .5 + RADIUS * COS[segment]);
-                    float z1 = (float) (column.z() + .5 + RADIUS * SIN[segment]);
-                    float x2 = (float) (column.x() + .5 + RADIUS * COS[segment + 1]);
-                    float z2 = (float) (column.z() + .5 + RADIUS * SIN[segment + 1]);
-                    vertex(pose, vertices, x1, (float) bottom, z1, .5f, vBottom, color, normal);
-                    vertex(pose, vertices, x1, (float) top, z1, .5f, vTop, color, normal);
-                    vertex(pose, vertices, x2, (float) top, z2, .5f, vTop, color, normal);
-                    vertex(pose, vertices, x2, (float) bottom, z2, .5f, vBottom, color, normal);
+                    // Adjacent faces evaluate the same wave at their common edge.
+                    for (int end = 0; end < 2; end++) {
+                        int i = segment + end;
+                        double theta = 2 * Math.PI * i / SEGMENTS;
+                        double crest = Math.cos(2 * theta - drift);
+                        double y = base?centerY:centerY + halfHeight * fade * (.32 * crest + .14 * Math.sin(theta + drift));
+                        double bottom = Math.max(column.bottom() + .2, y - halfHeight);
+                        double top = Math.min(column.top() - .2, y + halfHeight);
+                        float vb = (float) Math.clamp(.5 + (bottom - y) / (2 * halfHeight), 0, 1);
+                        float vt = (float) Math.clamp(.5 + (top - y) / (2 * halfHeight), 0, 1);
+                        int color = (alpha << 24) | ((int)(211 + 39 * crest) << 16)
+                                | ((int)(225 + 28 * crest) << 8) | 255;
+                        double radius=base?RADIUS-.018:RADIUS;
+                        float x = (float) (column.x() + .5 + radius * COS[i]);
+                        float z = (float) (column.z() + .5 + radius * SIN[i]);
+                        float u = (float)i / SEGMENTS;
+                        vertex(pose, vertices, x, (float) (end==0 ? bottom : top), z, u, end==0 ? vb : vt, color, normal);
+                        vertex(pose, vertices, x, (float) (end==0 ? top : bottom), z, u, end==0 ? vt : vb, color, normal);
+                    }
                 }
             }
         }
@@ -196,5 +219,28 @@ public final class ReactorEffects {
                 .setNormal(normal.x, normal.y, normal.z);
     }
 
+    private static void drawFuel(LitColumn glow,PoseStack.Pose pose,VertexConsumer out){
+        // A thin sheath sits just outside each opaque 2.5-pixel fuel surface. Do not
+        // cross the central absorber passage or alter collision/light-blocking geometry.
+        int light=0xF000F0;
+        for(var center:FUEL_ROD_CENTERS){double x=glow.path.base.getX()+center[0]/16d,z=glow.path.base.getZ()+center[1]/16d,w=1.25/16d+.003;
+            int c=glow.color,a=glow.alpha;
+            double y=glow.path.base.getY(),top=y+glow.path.height;
+            litQuad(pose,out,x-w,y,z-w,x-w,y,z+w,x-w,top,z+w,x-w,top,z-w,c,a,light,-1,0,0);
+            litQuad(pose,out,x+w,y,z+w,x+w,y,z-w,x+w,top,z-w,x+w,top,z+w,c,a,light,1,0,0);
+            litQuad(pose,out,x+w,y,z-w,x-w,y,z-w,x-w,top,z-w,x+w,top,z-w,c,a,light,0,0,-1);
+            litQuad(pose,out,x-w,y,z+w,x+w,y,z+w,x+w,top,z+w,x-w,top,z+w,c,a,light,0,0,1);
+        }
+    }
+    private static void litQuad(PoseStack.Pose pose,VertexConsumer out,double ax,double ay,double az,double bx,double by,double bz,
+                                double cx,double cy,double cz,double dx,double dy,double dz,int color,int alpha,int light,float nx,float ny,float nz){
+        float r=((color>>16)&255)/255f,g=((color>>8)&255)/255f,b=(color&255)/255f,a=alpha/255f;
+        litVertex(pose,out,ax,ay,az,0,1,r,g,b,a,light,nx,ny,nz);litVertex(pose,out,bx,by,bz,1,1,r,g,b,a,light,nx,ny,nz);
+        litVertex(pose,out,cx,cy,cz,1,0,r,g,b,a,light,nx,ny,nz);litVertex(pose,out,dx,dy,dz,0,0,r,g,b,a,light,nx,ny,nz);
+    }
+    private static void litVertex(PoseStack.Pose pose,VertexConsumer out,double x,double y,double z,float u,float v,float r,float g,float b,float a,int light,float nx,float ny,float nz){
+        out.addVertex(pose,(float)x,(float)y,(float)z).setColor(r,g,b,a).setUv(u,v)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(nx,ny,nz);
+    }
     private ReactorEffects() {}
 }

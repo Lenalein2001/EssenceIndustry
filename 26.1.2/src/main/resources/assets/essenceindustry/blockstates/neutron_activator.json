@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "essenceindustry:block/neutron_activator",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "essenceindustry:block/neutron_activator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "essenceindustry:block/neutron_activator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "essenceindustry:block/neutron_activator",
+      "y": 270
+    }
+  }
+}

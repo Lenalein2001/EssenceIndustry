@@ -1,7 +1,7 @@
 {
   "ambientocclusion": true,
   "textures": {
-    "shell_0": "essenceindustry:block/reactor/shell_0",
+    "shell_0": "essenceindustry:block/reactor/construction_frame",
     "particle": "essenceindustry:block/reactor/steel"
   },
   "elements": [

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "IFI",
+    "SCS"
+  ],
+  "key": {
+    "S": "essenceindustry:stellarator_support",
+    "C": "essenceindustry:quantum_alloy",
+    "I": "essenceindustry:tokamak_injector",
+    "F": "essenceindustry:field_control_processor"
+  },
+  "result": {
+    "id": "essenceindustry:stellarator_injector",
+    "count": 2
+  }
+}

@@ -14,6 +14,15 @@ public final class ItemDescriptions {
         if (!id.getNamespace().equals(EssenceIndustry.MOD_ID)) return;
         String path = id.getPath();
         String key = switch (path) {
+            case "field_control_processor", "superconducting_winding", "isotope_separator", "neutron_activator", "lithium_feedstock", "lithium_irradiator" -> path;
+            case "tokamak_chamber", "stellarator_chamber" -> "fusion_chamber";
+            case "tokamak_coil", "stellarator_coil" -> "fusion_coil";
+            case "tokamak_controller", "stellarator_controller" -> "fusion_controller";
+            case "tokamak_support", "stellarator_support" -> "fusion_support";
+            case "tokamak_service", "stellarator_service" -> "fusion_service";
+            case "tokamak_thermal_port", "stellarator_thermal_port" -> "fusion_thermal_port";
+            case "tokamak_injector", "stellarator_injector" -> "fusion_injector";
+            case "tokamak_igniter", "stellarator_igniter" -> "fusion_igniter";
             case "field_guide" -> "field_guide";
             case "industrial_control_circuit", "induction_winding" -> path;
             case "processing_array", "array_casing", "array_glass", "array_rack", "array_pattern_hatch", "array_output_port" -> path;

@@ -9,9 +9,10 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 /** Stable, non-ticking forwarding capabilities resolve ownership on every transfer. */
 public final class NuclearPortTile extends BlockEntity {
+ private boolean unloaded;
  private boolean active=true;private int sourceCursor;
  public boolean active(){return active;}
- public void toggleActive(){if(level!=null&&!level.isClientSide()){active=!active;setChanged();}}
+ public void toggleActive(){if(com.neolena.essenceindustry.machine.MachineAvailability.liveServer(this,unloaded)){active=!active;setChanged();}}
  public static boolean active(net.minecraft.world.level.Level level,BlockPos pos){return !(level.getBlockEntity(pos) instanceof NuclearPortTile t)||t.active();}
  @Override protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out){super.saveAdditional(out);if(!active)out.putBoolean("activeTransfer",false);}
  @Override protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in){super.loadAdditional(in);active=in.getBooleanOr("activeTransfer",true);}
@@ -57,16 +58,22 @@ public final class NuclearPortTile extends BlockEntity {
   }
  }
  public NuclearPortTile(BlockPos p,BlockState s){super(NuclearReactor.PORT_TILE.get(),p,s);}
- private NuclearHost host(){if(level==null||isRemoved()||!level.hasChunkAt(worldPosition)||level.getBlockEntity(worldPosition)!=this)return null;var h=NuclearOwners.at(level,worldPosition);return h!=null&&h.formed()?h:null;}
+ private NuclearHost host(){if(!com.neolena.essenceindustry.machine.MachineAvailability.liveServer(this,unloaded))return null;var h=NuclearOwners.at(level,worldPosition);return h!=null&&h.formed()?h:null;}
  private String role(){return NuclearReactor.role(getBlockState());}
  public int type(){return switch(NuclearReactor.baseKind(NuclearReactor.kind(getBlockState()))){case "fuel_input"->0;case "coolant_in"->1;default->2;};}
- public boolean outputMode(){return type()==2?!(NuclearOwners.at(level,worldPosition) instanceof FuelProcessorTile):role().equals("waste_output")||role().equals("coolant_out");}
+ public boolean outputMode(){
+  if(type()!=2)return role().equals("waste_output")||role().equals("coolant_out");
+  var owner=level==null?null:NuclearOwners.at(level,worldPosition);
+  return owner==null||owner.energyDirection(role())==NuclearHost.EnergyDirection.OUTPUT;
+ }
  public boolean connected(){return host()!=null;}
- public void mode(boolean output){if(level==null||level.isClientSide()||isRemoved()||type()==2||net.neoforged.neoforge.transfer.transaction.Transaction.getCurrentOpenedTransaction()!=null)return;var state=NuclearReactor.portState(type()==0?(output?"waste_output":"fuel_input"):(output?"coolant_out":"coolant_in")).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,NuclearPart.facing(getBlockState())).setValue(NuclearPart.POWERED,getBlockState().getValue(NuclearPart.POWERED));level.setBlock(worldPosition,state,net.minecraft.world.level.block.Block.UPDATE_ALL);if(level.getBlockEntity(worldPosition) instanceof NuclearPortTile replacement){replacement.active=active;replacement.setChanged();}level.invalidateCapabilities(worldPosition);NuclearOwners.changed(level,worldPosition);}
+ public void mode(boolean output){if(!com.neolena.essenceindustry.machine.MachineAvailability.liveServer(this,unloaded)||type()==2||net.neoforged.neoforge.transfer.transaction.Transaction.getCurrentOpenedTransaction()!=null)return;var state=NuclearReactor.portState(type()==0?(output?"waste_output":"fuel_input"):(output?"coolant_out":"coolant_in")).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,NuclearPart.facing(getBlockState())).setValue(NuclearPart.POWERED,getBlockState().getValue(NuclearPart.POWERED));level.setBlock(worldPosition,state,net.minecraft.world.level.block.Block.UPDATE_ALL);if(level.getBlockEntity(worldPosition) instanceof NuclearPortTile replacement){replacement.active=active;replacement.setChanged();}level.invalidateCapabilities(worldPosition);NuclearOwners.changed(level,worldPosition);}
  public void open(net.minecraft.world.entity.player.Player player){if(player instanceof net.minecraft.server.level.ServerPlayer p&&p.mayBuild())p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,who)->new NuclearPortMenu(id,inv,worldPosition),net.minecraft.network.chat.Component.translatable("gui.essenceindustry.port.title")),b->b.writeBlockPos(worldPosition));}
  public boolean side(Direction side){return side==null||side==NuclearPart.facing(getBlockState());}
- public final ResourceHandler<ItemResource> items=new Forward<ItemResource>(ItemResource.EMPTY){ResourceHandler<ItemResource> target(){var h=host();return h==null?null:h.itemPort(role());}};
- public final ResourceHandler<FluidResource> fluids=new Forward<FluidResource>(FluidResource.EMPTY){ResourceHandler<FluidResource> target(){var h=host();return h==null?null:h.fluidPort(role());}};
- public final EnergyHandler energy=new EnergyHandler(){private EnergyHandler target(){var h=host();return h==null?null:h.energyPort(role());}public long getAmountAsLong(){var t=target();return t==null?0:t.getAmountAsLong();}public long getCapacityAsLong(){var t=target();return t==null?0:t.getCapacityAsLong();}public int insert(int n,TransactionContext tx){TransferPreconditions.checkNonNegative(n);var t=target();return t==null?0:t.insert(n,tx);}public int extract(int n,TransactionContext tx){TransferPreconditions.checkNonNegative(n);var t=target();return t==null?0:t.extract(n,tx);}};
- private abstract class Forward<R extends net.neoforged.neoforge.transfer.resource.Resource> implements ResourceHandler<R>{final R empty;Forward(R empty){this.empty=empty;}abstract ResourceHandler<R> target();public int size(){var t=target();return t==null?0:t.size();}public R getResource(int i){var t=target();return t==null||i<0||i>=t.size()?empty:t.getResource(i);}public long getAmountAsLong(int i){var t=target();return t==null||i<0||i>=t.size()?0:t.getAmountAsLong(i);}public long getCapacityAsLong(int i,R r){var t=target();return t==null||i<0||i>=t.size()?0:t.getCapacityAsLong(i,r);}public boolean isValid(int i,R r){var t=target();return t!=null&&i>=0&&i<t.size()&&t.isValid(i,r);}public int insert(int i,R r,int n,TransactionContext tx){TransferPreconditions.checkNonEmptyNonNegative(r,n);var t=target();return t==null||i<0||i>=t.size()?0:t.insert(i,r,n,tx);}public int extract(int i,R r,int n,TransactionContext tx){TransferPreconditions.checkNonEmptyNonNegative(r,n);var t=target();return t==null||i<0||i>=t.size()?0:t.extract(i,r,n,tx);}}
+ public final ResourceHandler<ItemResource> items=com.neolena.essenceindustry.machine.PortHandlers.resource(ItemResource.EMPTY,()->{var h=host();return h==null?null:h.itemPort(role());});
+ public final ResourceHandler<FluidResource> fluids=com.neolena.essenceindustry.machine.PortHandlers.resource(FluidResource.EMPTY,()->{var h=host();return h==null?null:h.fluidPort(role());});
+ public final EnergyHandler energy=com.neolena.essenceindustry.machine.PortHandlers.energy(()->{var h=host();return h==null?null:h.energyPort(role());});
+ @Override public void onLoad(){super.onLoad();unloaded=false;if(level!=null)level.invalidateCapabilities(worldPosition);}
+ @Override public void onChunkUnloaded(){unloaded=true;if(level!=null)level.invalidateCapabilities(worldPosition);super.onChunkUnloaded();}
+ @Override public void setRemoved(){unloaded=true;super.setRemoved();}
 }

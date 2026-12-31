@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "RFR",
+    "SWS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "W": "essenceindustry:superconducting_winding",
+    "R": "minecraft:redstone_block",
+    "F": "essenceindustry:field_control_processor"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_igniter",
+    "count": 4
+  }
+}

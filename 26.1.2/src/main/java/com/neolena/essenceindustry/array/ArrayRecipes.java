@@ -39,7 +39,7 @@ public final class ArrayRecipes {
  private static boolean inscriber(String item){return block(item) instanceof appeng.block.misc.InscriberBlock;}
  public static boolean machine(ItemStack stack){
   if(!plain(stack)||!(stack.getItem() instanceof BlockItem))return false;String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-  if(!cookingFamily(id).isEmpty()||inscriber(id))return true;
+  if(!cookingFamily(id).isEmpty()||inscriber(id)||ArrayNativeProcessRecipes.machine(stack))return true;
   if(ModList.get().isLoaded("extendedae")&&ArrayExtendedRecipes.machine(stack))return true;
   if(ModList.get().isLoaded("advanced_ae")&&ArrayAdvancedRecipes.machine(stack))return true;
   if(ModList.get().isLoaded("oritech")&&ArrayOritechRecipes.machine(stack))return true;
@@ -49,7 +49,7 @@ public final class ArrayRecipes {
  public static List<Native> catalog(ServerLevel level,Set<String> installed){
   if(installed.isEmpty())return List.of();
   if(ModList.get().isLoaded("ftbic"))ArrayIndustrialRecipes.prepare(installed);
-  var result=new ArrayList<Native>();for(var holder:level.getServer().getRecipeManager().getRecipes()){
+  var result=new ArrayList<Native>(ArrayNativeProcessRecipes.catalog(level,installed));for(var holder:level.getServer().getRecipeManager().getRecipes()){
    var recipe=holder.value();String id=holder.id().identifier().toString();
    for(String machine:installed){if(recipe instanceof InscriberRecipe r&&inscriber(machine)){
     var inputs=new ArrayList<Demand>();var tools=new ArrayList<Demand>();inputs.add(item(r.getMiddleInput(),1));boolean retain=r.getProcessType()==InscriberProcessType.INSCRIBE;

@@ -1,7 +1,7 @@
 {
   "variants": {
     "shell=0": {
-      "model": "essenceindustry:block/reactor/shell_state_0"
+      "model": "essenceindustry:block/reactor/casing"
     },
     "shell=1": {
       "model": "essenceindustry:block/reactor/shell_state_1"

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "WCW",
+    "SWS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "W": "essenceindustry:superconducting_winding",
+    "C": "essenceindustry:industrial_control_circuit"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_coil",
+    "count": 8
+  }
+}

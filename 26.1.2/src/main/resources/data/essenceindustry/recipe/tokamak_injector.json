@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "PFP",
+    "SCS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "C": "minecraft:copper_block",
+    "P": "minecraft:piston",
+    "F": "essenceindustry:field_control_processor"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_injector",
+    "count": 4
+  }
+}

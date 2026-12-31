@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS",
+    "GCG",
+    "SGS"
+  ],
+  "key": {
+    "S": "essenceindustry:reactor_casing",
+    "G": "minecraft:glass",
+    "C": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "essenceindustry:tokamak_chamber",
+    "count": 8
+  }
+}
