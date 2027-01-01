@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/induction_winding.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "bearing": "essenceindustry:block/renewable/tower_bearing",
+    "copper": "essenceindustry:block/renewable/tower_copper",
+    "gasket": "essenceindustry:block/renewable/tower_gasket",
+    "marking": "essenceindustry:block/renewable/tower_marking",
+    "metal": "essenceindustry:block/renewable/tower_metal",
+    "particle": "essenceindustry:block/renewable/tower_enamel",
+    "rim": "essenceindustry:block/renewable/tower_rim"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        143,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -19,
+        35,
+        0
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "translation": [
+        0,
+        0,
+        -6.9
+      ]
+    }
+  }
+}

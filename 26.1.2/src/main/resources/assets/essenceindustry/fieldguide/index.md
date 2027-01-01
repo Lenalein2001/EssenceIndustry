@@ -10,6 +10,11 @@ item_ids:
 
 Build larger processing systems, prepare reactor fuel, and power your machinery. Each guide includes the parts and connections needed to get started.
 
+## Early power
+
+- [Use solar panels and wind turbines](renewables.md)
+- [Build a seed workshop](workshop.md)
+
 ## Nuclear power
 
 - [Make shared industrial components](industrial_components.md)

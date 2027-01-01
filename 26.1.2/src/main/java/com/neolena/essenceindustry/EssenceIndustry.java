@@ -16,11 +16,13 @@ public final class EssenceIndustry {
     public static final String MOD_ID = "essenceindustry";
 
     public EssenceIndustry(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        JoinVersion.register(modBus, container.getModInfo().getVersion().toString());
         com.neolena.essenceindustry.process.ProcessRecipes.register(modBus);
         com.neolena.essenceindustry.migration.LegacyCompatibility.register(modBus);
         com.neolena.essenceindustry.compat.mysticalagriculture.PowahCropSupport.register(modBus);
         com.neolena.essenceindustry.compat.mysticalagriculture.CropTierCondition.register(modBus);
         GeoOreLootModifiers.register(modBus);
+        if (ModList.get().isLoaded("geore")) com.neolena.essenceindustry.compat.geore.GeoOreCooking.register();
         EssenceConverter.register(modBus);
         com.neolena.essenceindustry.nuclear.NuclearFuels.register(modBus);
         com.neolena.essenceindustry.nuclear.NuclearReactor.register(modBus);
@@ -33,9 +35,11 @@ public final class EssenceIndustry {
         com.neolena.essenceindustry.seedcraft.SeedCrafter.register(modBus);
         com.neolena.essenceindustry.weather.WeatherUtilities.register(modBus);
         com.neolena.essenceindustry.library.SeedLibrary.register(modBus);
+        com.neolena.essenceindustry.renewable.Renewables.register(modBus);
         VitalizedFarmlands.register(modBus);
         ItemDescriptions.register();
         com.neolena.essenceindustry.item.IndustrialComponents.register(modBus);
+        com.neolena.essenceindustry.item.IndustryOrdering.register(modBus);
         com.neolena.essenceindustry.guide.FieldGuide.register(modBus);
         com.neolena.essenceindustry.quantum.QuantumTools.register(modBus);
         com.neolena.essenceindustry.construction.QuantumBuilder.register(modBus);

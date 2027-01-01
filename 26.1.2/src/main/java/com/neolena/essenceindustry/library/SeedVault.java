@@ -3,8 +3,17 @@ package com.neolena.essenceindustry.library;
 import com.blakebr0.mysticalagriculture.registry.CropRegistry;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.neolena.essenceindustry.EssenceIndustry;
 import java.util.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -61,13 +70,29 @@ public final class SeedVault implements ResourceHandler<ItemResource> {
     public SeedVault(Runnable changed) { this(changed, SeedDataSafety::builtinLookup); }
     public SeedVault(Runnable changed, java.util.function.Supplier<net.minecraft.core.HolderLookup.Provider> lookup) { this.changed = changed; this.lookup = lookup; }
     private static final class SeedItems {
+        static final TagKey<Item> INCLUDED = TagKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(EssenceIndustry.MOD_ID, "seed_library_seeds"));
+        static final TagKey<Item> EXCLUDED = TagKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(EssenceIndustry.MOD_ID, "seed_library_excluded"));
+        static final boolean PRODUCTIVE = ModList.get().isLoaded("productivefarming");
         static final Set<Item> ITEMS = Collections.newSetFromMap(new IdentityHashMap<>());
         static { CropRegistry.getInstance().getCrops().forEach(crop -> ITEMS.add(crop.getSeedsItem())); }
     }
     public static boolean isSeed(ItemResource resource) {
         if (resource.isEmpty()) return false;
-        // Provider namespace, item class and tag membership are not assumptions.
-        return SeedItems.ITEMS.contains(resource.getItem());
+        // Check live tags on insertion only. A pack change must never strand existing records.
+        var holder = resource.typeHolder();
+        var item = resource.getItem();
+        if (item == SeedLibrary.ITEM.get() || holder.is(SeedItems.EXCLUDED)) return false;
+        if (SeedItems.ITEMS.contains(item) || holder.is(SeedItems.INCLUDED)) return true;
+        if (SeedItems.PRODUCTIVE && ProductiveSeedTraits.isSeedBag(item)) return true;
+        if (!(item instanceof BlockItem plantable)) return false;
+        var block = plantable.getBlock();
+        if (block instanceof CropBlock || block instanceof StemBlock || block.defaultBlockState().is(BlockTags.CROPS))
+            return true;
+        // Some mods plant a custom block without a seed or crop tag. Skip unrelated crafting ingredients.
+        var path = holder.unwrapKey().orElseThrow().identifier().getPath();
+        return path.endsWith("_seed") || path.endsWith("_seeds");
     }
     public List<Record> records() {
         return counters.stream().filter(c -> c.count > 0).map(c -> new Record(c.seed, c.count)).toList();

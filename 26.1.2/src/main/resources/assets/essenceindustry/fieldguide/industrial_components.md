@@ -10,7 +10,7 @@ item_ids:
 ---
 # Industrial components
 
-Two reusable parts connect the nuclear machinery recipes. Both are made in an ordinary crafting table, before building a reactor or fuel plant. They do not require AE2 or nuclear fuel.
+Use a crafting table to make windings and circuits in batches. The same parts fit [crop machines](workshop.md), generators and reactor controls.
 
 ## Industrial Control Circuit
 

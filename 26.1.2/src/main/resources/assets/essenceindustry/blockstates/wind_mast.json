@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,part=1": {
+      "model": "essenceindustry:block/renewable/mast_1",
+      "y": 0
+    },
+    "facing=east,part=1": {
+      "model": "essenceindustry:block/renewable/mast_1",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "essenceindustry:block/renewable/mast_1",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "essenceindustry:block/renewable/mast_1",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "essenceindustry:block/renewable/mast_2",
+      "y": 0
+    },
+    "facing=east,part=2": {
+      "model": "essenceindustry:block/renewable/mast_2",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "essenceindustry:block/renewable/mast_2",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "essenceindustry:block/renewable/mast_2",
+      "y": 270
+    },
+    "facing=north,part=3": {
+      "model": "essenceindustry:block/renewable/mast_3",
+      "y": 0
+    },
+    "facing=east,part=3": {
+      "model": "essenceindustry:block/renewable/mast_3",
+      "y": 90
+    },
+    "facing=south,part=3": {
+      "model": "essenceindustry:block/renewable/mast_3",
+      "y": 180
+    },
+    "facing=west,part=3": {
+      "model": "essenceindustry:block/renewable/mast_3",
+      "y": 270
+    },
+    "facing=north,part=4": {
+      "model": "essenceindustry:block/renewable/nacelle",
+      "y": 0
+    },
+    "facing=east,part=4": {
+      "model": "essenceindustry:block/renewable/nacelle",
+      "y": 90
+    },
+    "facing=south,part=4": {
+      "model": "essenceindustry:block/renewable/nacelle",
+      "y": 180
+    },
+    "facing=west,part=4": {
+      "model": "essenceindustry:block/renewable/nacelle",
+      "y": 270
+    }
+  }
+}

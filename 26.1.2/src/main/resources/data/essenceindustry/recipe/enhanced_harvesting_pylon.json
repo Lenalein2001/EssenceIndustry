@@ -3,7 +3,8 @@
     "b": "minecraft:polished_blackstone",
     "d": "minecraft:hay_block",
     "i": "minecraft:iron_bars",
-    "q": "minecraft:gold_block"
+    "q": "minecraft:gold_block",
+    "W": "essenceindustry:induction_winding"
   },
   "neoforge:conditions": [
     {
@@ -12,7 +13,7 @@
     }
   ],
   "pattern": [
-    "qqq",
+    "qWq",
     "idi",
     "bbb"
   ],

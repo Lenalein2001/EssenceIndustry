@@ -60,6 +60,7 @@ dependencies {
         include 'ExtendedAE-*.jar'
         include 'Glodium-*.jar'
         include 'ftb-industrial-contraptions-*.jar'
+        include 'ftb-chunks-*.jar', 'ftb-library-*.jar'
         include 'AdvancedAE-*.jar'
         include 'oritech-*.jar'
         include 'geckolib-*.jar'

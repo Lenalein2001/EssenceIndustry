@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    "essenceindustry:solar_panel",
+    "essenceindustry:advanced_solar_panel",
+    "essenceindustry:wind_turbine",
+    "essenceindustry:wind_mast",
     {
       "id": "essenceindustry:growth_accelerator_tier_2",
       "required": false

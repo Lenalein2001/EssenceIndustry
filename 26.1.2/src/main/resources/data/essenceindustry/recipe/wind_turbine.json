@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BSB",
+    "WFW"
+  ],
+  "key": {
+    "B": "essenceindustry:wind_blade",
+    "S": "essenceindustry:turbine_shaft",
+    "W": "essenceindustry:induction_winding",
+    "F": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "essenceindustry:wind_turbine"
+  }
+}

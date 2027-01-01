@@ -3,10 +3,11 @@
   "pattern": [
     "IGI",
     "RMR",
-    "ICI"
+    "FCF"
   ],
   "key": {
     "I": "minecraft:iron_ingot",
+    "F": "essenceindustry:reactor_casing",
     "G": "minecraft:glass",
     "R": "minecraft:redstone",
     "C": "essenceindustry:industrial_control_circuit",

@@ -12,6 +12,8 @@ Recover useful material from solid spent reactor fuel.
 
 Build **7 wide, 5 deep and 5 high**. These are outside dimensions. The example puts the controller at the front center, one block above the floor. For manual construction it can replace a casing on a vertical wall away from edges; fill its original position with a casing. Ports may replace shell blocks anywhere; keep at least one Item Port in Input mode and one in Output mode. The shown port positions are defaults. Process units can be rearranged inside the shell; keep the listed quantities and place actuators in the roof.
 
+Place the Industrial Control Circuit between two Reactor Casings in the bottom row. Use a Cauldron in the center of the grid.
+
 <GameScene interactive={true} fullWidth={true} zoom="1.15">
   <Block id="essenceindustry:reactor_casing" x="0" y="0" z="0" p:shell="21" />
   <Block id="essenceindustry:reactor_casing" x="1" y="0" z="0" p:shell="20" />
@@ -197,6 +199,7 @@ Each scene shows exactly one layer. Keep the same front direction for every laye
 
 ## Layer 1 of 5: Floor
 
+
 <GameScene interactive={true} fullWidth={true} zoom="1.4">
   <Block id="essenceindustry:reactor_casing" x="0" y="0" z="0" p:shell="21" />
   <Block id="essenceindustry:reactor_casing" x="1" y="0" z="0" p:shell="20" />
@@ -243,6 +246,7 @@ Each scene shows exactly one layer. Keep the same front direction for every laye
 
 ## Layer 2 of 5: Interior 1
 
+
 <GameScene interactive={true} fullWidth={true} zoom="1.4">
   <Block id="essenceindustry:reactor_casing" x="0" y="1" z="0" p:shell="17" />
   <Block id="essenceindustry:reactor_casing" x="1" y="1" z="0" p:shell="16" />
@@ -288,6 +292,7 @@ Set Item Ports: **1 Input / 1 Output**.
 
 ## Layer 3 of 5: Interior 2
 
+
 <GameScene interactive={true} fullWidth={true} zoom="1.4">
   <Block id="essenceindustry:reactor_casing" x="0" y="2" z="0" p:shell="17" />
   <Block id="essenceindustry:reactor_glass" x="1" y="2" z="0" p:bottom="false" p:facing="north" p:left="false" p:right="true" p:top="true" />
@@ -323,6 +328,7 @@ Set Item Ports: **1 Input / 1 Output**.
 
 ## Layer 4 of 5: Interior 3
 
+
 <GameScene interactive={true} fullWidth={true} zoom="1.4">
   <Block id="essenceindustry:reactor_casing" x="0" y="3" z="0" p:shell="17" />
   <Block id="essenceindustry:reactor_glass" x="1" y="3" z="0" p:bottom="true" p:facing="north" p:left="false" p:right="true" p:top="false" />
@@ -357,6 +363,7 @@ Set Item Ports: **1 Input / 1 Output**.
 **22 blocks total.** Counts are placed blocks; some crafting recipes produce several at once.
 
 ## Layer 5 of 5: Roof
+
 
 <GameScene interactive={true} fullWidth={true} zoom="1.4">
   <Block id="essenceindustry:reactor_casing" x="0" y="4" z="0" p:shell="25" />

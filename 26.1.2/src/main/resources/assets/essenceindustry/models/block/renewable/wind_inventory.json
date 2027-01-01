@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/wind_inventory.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "bearing": "essenceindustry:block/renewable/tower_bearing",
+    "composite": "essenceindustry:block/renewable/tower_composite",
+    "copper": "essenceindustry:block/renewable/tower_copper",
+    "dark": "essenceindustry:block/renewable/tower_dark",
+    "enamel": "essenceindustry:block/renewable/tower_enamel",
+    "gasket": "essenceindustry:block/renewable/tower_gasket",
+    "marking": "essenceindustry:block/renewable/tower_marking",
+    "metal": "essenceindustry:block/renewable/tower_metal",
+    "particle": "essenceindustry:block/renewable/tower_enamel",
+    "rim": "essenceindustry:block/renewable/tower_rim",
+    "signal": "essenceindustry:block/renewable/tower_signal"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        155,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        12,
+        0
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "translation": [
+        0,
+        0,
+        -1.9
+      ]
+    }
+  }
+}

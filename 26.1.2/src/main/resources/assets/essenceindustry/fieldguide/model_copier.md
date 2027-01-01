@@ -36,6 +36,6 @@ This machine and its recipes require Hostile Neural Networks.
 
 ## Build the copier
 
-The machine uses four Iron Blocks, two Diamond Blocks, an Industrial Control Circuit, one Blank Data Model and a Comparator. The Quantum Circuit is paid per copy, separately from building the machine.
+The machine uses two Iron Blocks, two Diamonds, two Induction Windings, an Industrial Control Circuit, one Blank Data Model and a Comparator. The Quantum Circuit is paid per copy, separately from building the machine.
 
 <Recipe id="essenceindustry:model_copier" />

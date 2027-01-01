@@ -3,7 +3,7 @@
   "pattern": [
     "IEI",
     "ECE",
-    "IEI"
+    "WEW"
   ],
   "result": {
     "id": "essenceindustry:essence_converter",
@@ -12,6 +12,7 @@
   "key": {
     "C": "minecraft:chest",
     "I": "minecraft:iron_ingot",
-    "E": "mysticalagriculture:inferium_essence"
+    "E": "mysticalagriculture:inferium_essence",
+    "W": "essenceindustry:induction_winding"
   }
 }

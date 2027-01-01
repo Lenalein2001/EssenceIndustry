@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IRI",
-    "GMG",
-    "IRI"
+    " G ",
+    "IMI",
+    " C "
   ],
   "key": {
     "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone",
     "G": "minecraft:glass_pane",
-    "M": "minecraft:sugar"
+    "M": "minecraft:sugar",
+    "C": "essenceindustry:industrial_control_circuit"
   },
   "result": {
     "id": "essenceindustry:crop_speed_upgrade",
-    "count": 1
+    "count": 2
   }
 }

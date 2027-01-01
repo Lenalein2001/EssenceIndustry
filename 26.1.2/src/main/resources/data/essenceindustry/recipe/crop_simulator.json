@@ -14,7 +14,7 @@
     ],
     "S": "essenceindustry:seed_crafter",
     "I": "minecraft:iron_block",
-    "R": "minecraft:redstone_block"
+    "R": "essenceindustry:industrial_control_circuit"
   },
   "result": {
     "id": "essenceindustry:crop_simulator",

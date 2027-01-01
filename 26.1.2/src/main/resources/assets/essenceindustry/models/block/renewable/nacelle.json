@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/nacelle.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "bearing": "essenceindustry:block/renewable/tower_bearing",
+    "composite": "essenceindustry:block/renewable/tower_composite",
+    "dark": "essenceindustry:block/renewable/tower_dark",
+    "enamel": "essenceindustry:block/renewable/tower_enamel",
+    "gasket": "essenceindustry:block/renewable/tower_gasket",
+    "metal": "essenceindustry:block/renewable/tower_metal",
+    "particle": "essenceindustry:block/renewable/tower_enamel",
+    "rim": "essenceindustry:block/renewable/tower_rim"
+  }
+}

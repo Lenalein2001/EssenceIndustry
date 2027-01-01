@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/mast_1.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "enamel": "essenceindustry:block/renewable/tower_enamel",
+    "particle": "essenceindustry:block/renewable/tower_enamel"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/solar/item.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "aluminum": "essenceindustry:block/renewable/pv_aluminum",
+    "clamp": "essenceindustry:block/renewable/pv_clamp",
+    "frame": "essenceindustry:block/renewable/pv_frame",
+    "glass": "essenceindustry:block/renewable/cell",
+    "graphite": "essenceindustry:block/renewable/pv_graphite",
+    "live": "essenceindustry:block/renewable/pv_live",
+    "seal": "essenceindustry:block/renewable/pv_seal",
+    "terminal": "essenceindustry:block/renewable/pv_terminal",
+    "particle": "essenceindustry:block/renewable/pv_graphite"
+  },
+  "display": {
+    "fixed": {
+      "rotation": [
+        -59,
+        10,
+        0
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ],
+      "translation": [
+        0,
+        1.8,
+        -9.3
+      ]
+    },
+    "gui": {
+      "rotation": [
+        42,
+        203,
+        0
+      ],
+      "scale": [
+        0.73,
+        0.73,
+        0.73
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ]
+    }
+  }
+}

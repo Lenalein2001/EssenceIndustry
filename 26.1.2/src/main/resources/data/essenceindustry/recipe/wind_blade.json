@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " PP",
+    "PIP",
+    "IS "
+  ],
+  "key": {
+    "P": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:honeycomb"
+  },
+  "result": {
+    "id": "essenceindustry:wind_blade",
+    "count": 3
+  }
+}

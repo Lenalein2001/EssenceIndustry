@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "essenceindustry:item/induction_winding"
+    "model": "essenceindustry:block/renewable/induction_winding"
   }
 }

@@ -7,6 +7,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.*;
@@ -86,7 +87,7 @@ public final class ReactorTile extends BlockEntity implements NuclearHost {
   try{
    if(dirty&&scan==null)discoverController();
    if(!chunksLoaded()){dirty=true;scan=null;checking=false;issue="Waiting for all reactor chunks";running=false;production=0;status=ReactorCore.Status.UNFORMED.ordinal();if(level.getGameTime()>=nextSync)sync();return;}
-   if(width>ReactorConfig.maxWidth()||depth>ReactorConfig.maxDepth()||height>ReactorConfig.maxHeight()){dirty=true;formed=false;issue="Dimensions exceed the server limits";running=false;production=0;status=ReactorCore.Status.CONFIG_BLOCKED.ordinal();return;}
+   if(width>ReactorConfig.maxWidth()||depth>ReactorConfig.maxDepth()||height>ReactorConfig.maxHeight()){dirty=true;formed=false;issue="Dimensions exceed the server limits";running=false;production=0;status=ReactorCore.Status.CONFIG_BLOCKED.ordinal();if(level.getGameTime()>=nextSync)sync();return;}
    if(dirty||scan!=null||level.getGameTime()>=nextAudit)validate();
    resetColdControlVisuals();
    working=true;boolean operable=formed&&!dirty&&!level.hasNeighborSignal(worldPosition);var limits=rules();
@@ -144,12 +145,106 @@ public final class ReactorTile extends BlockEntity implements NuclearHost {
  public boolean safeToMove(){return com.neolena.essenceindustry.blueprint.BlueprintStorage.safeToMove(this)&&!working&&Transaction.getCurrentOpenedTransaction()==null&&InventoryRecovery.safe(payload());}
  public boolean hasContents(){return recovery!=null||!core.equals(ReactorCore.State.empty())||width!=5||depth!=5||height!=5||water>0||returned>0||steam>0||steamCredit>0||activeCooling||stacks().stream().anyMatch(s->!s.isEmpty());}
  @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);out.store("reactor",Codec.PASSTHROUGH,payload());}
- @Override protected void loadAdditional(ValueInput in){super.loadAdditional(in);if(in.getBooleanOr("visual",false)){com.neolena.essenceindustry.blueprint.ControllerPlacement.set(this,worldPosition.offset(in.getIntOr("ox",0),in.getIntOr("oy",0),in.getIntOr("oz",0)));width=in.getIntOr("width",5);depth=in.getIntOr("depth",5);height=in.getIntOr("height",5);formed=in.getBooleanOr("formed",false);dirty=false;running=in.getBooleanOr("running",false);fuelColumns=in.read("columns",BlockPos.CODEC.listOf()).orElse(List.of());controlColumns=in.read("controls",BlockPos.CODEC.listOf()).orElse(List.of());visualRods=Math.clamp(in.getIntOr("rods",50),0,100);return;}in.read("reactor",Codec.PASSTHROUGH).ifPresent(this::readPayload);}
+ // The column lists only need to travel on chunk load or a real layout change.
+ private record VisualLayout(BlockPos anchor, int width, int depth, int height,
+                             List<BlockPos> fuel, List<BlockPos> controls) {}
+ private VisualLayout lastLayout;
+ private PanelReading lastSentPanel;
+ private PanelReading clientPanel = new PanelReading(false, false, 0, 0, ReactorCore.Status.UNFORMED.ordinal());
+ private boolean lastCooling;
+ private int lastVisualRods = -1;
+
+ public PanelReading panelReading() {
+  if (level != null && level.isClientSide()) return clientPanel;
+  // Fuel units are bounded by 10^15. Keep the ratio integral, including after capacity reductions.
+  int remaining = core.fuelUnits() == 0 ? 0 : Math.clamp(core.fuelUnits() * 1000 / ReactorConfig.rules().fuelCapacityUnits(), 1, 1000);
+  long rate = running ? production - ventedSteam() : 0;
+  return new PanelReading(formed(), running, remaining, Math.clamp(rate, 0, Integer.MAX_VALUE), statusCode());
+ }
+
+ private CompoundTag displayTag() {
+  var tag = new CompoundTag();
+  panelReading().write(tag);
+  tag.putBoolean("activeCooling", activeCooling);
+  tag.putInt("rods", core.rods());
+  return tag;
+ }
+
+ private void readDisplay(ValueInput in) {
+  clientPanel = PanelReading.read(in);
+  formed = clientPanel.formed();
+  dirty = false;
+  running = clientPanel.running();
+  activeCooling = in.getBooleanOr("activeCooling", false);
+  visualRods = Math.clamp(in.getIntOr("rods", 50), 0, 100);
+ }
+
+ @Override protected void loadAdditional(ValueInput in) {
+  super.loadAdditional(in);
+  if (in.getBooleanOr("visual", false)) {
+   com.neolena.essenceindustry.blueprint.ControllerPlacement.set(this, worldPosition.offset(
+       in.getIntOr("ox", 0), in.getIntOr("oy", 0), in.getIntOr("oz", 0)));
+   width = in.getIntOr("width", 5);
+   depth = in.getIntOr("depth", 5);
+   height = in.getIntOr("height", 5);
+   fuelColumns = in.read("columns", BlockPos.CODEC.listOf()).orElse(List.of());
+   controlColumns = in.read("controls", BlockPos.CODEC.listOf()).orElse(List.of());
+   readDisplay(in);
+   return;
+  }
+  in.read("reactor", Codec.PASSTHROUGH).ifPresent(this::readPayload);
+ }
+
  @Override protected void collectImplicitComponents(DataComponentMap.Builder data){super.collectImplicitComponents(data);InventoryRecovery.collect(data,"reactor",payload());}
  @Override protected void applyImplicitComponents(DataComponentGetter data){super.applyImplicitComponents(data);var raw=InventoryRecovery.read(data,"reactor",level==null?SeedDataSafety.builtinLookup():level.registryAccess());if(raw!=null)readPayload(raw);}
- @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup){var t=new CompoundTag();t.putBoolean("visual",true);var o=layoutAnchor().subtract(worldPosition);t.putInt("ox",o.getX());t.putInt("oy",o.getY());t.putInt("oz",o.getZ());t.putInt("width",width);t.putInt("depth",depth);t.putInt("height",height);t.putBoolean("formed",formed());t.putBoolean("running",running);t.putInt("rods",core.rods());t.put("columns",BlockPos.CODEC.listOf().encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,fuelColumns).getOrThrow());t.put("controls",BlockPos.CODEC.listOf().encodeStart(net.minecraft.nbt.NbtOps.INSTANCE,controlColumns).getOrThrow());return t;}
+
+ @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+  var tag = displayTag();
+  tag.putBoolean("visual", true);
+  var offset = layoutAnchor().subtract(worldPosition);
+  tag.putInt("ox", offset.getX());
+  tag.putInt("oy", offset.getY());
+  tag.putInt("oz", offset.getZ());
+  tag.putInt("width", width);
+  tag.putInt("depth", depth);
+  tag.putInt("height", height);
+  tag.put("columns", BlockPos.CODEC.listOf().encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, fuelColumns).getOrThrow());
+  tag.put("controls", BlockPos.CODEC.listOf().encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, controlColumns).getOrThrow());
+  return tag;
+ }
+
  @Override public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
- private void sync(){if(level!=null&&!level.isClientSide()){level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);nextSync=level.getGameTime()+20;}}
+
+ @Override public void onDataPacket(Connection connection, ValueInput input) {
+  if (input.getBooleanOr("panelOnly", false)) readDisplay(input);
+  else super.onDataPacket(connection, input);
+ }
+
+ private void sync() {
+  if (!(level instanceof ServerLevel server)) return;
+  var layout = new VisualLayout(layoutAnchor(), width, depth, height, fuelColumns, controlColumns);
+  boolean changed = !layout.equals(lastLayout);
+  if (!changed && server.getGameTime() < nextSync) return;
+  nextSync = server.getGameTime() + 5;
+  var reading = panelReading();
+  if (!changed && reading.equals(lastSentPanel) && activeCooling == lastCooling && core.rods() == lastVisualRods) return;
+  lastSentPanel = reading;
+  lastCooling = activeCooling;
+  lastVisualRods = core.rods();
+  if (changed) {
+   lastLayout = layout;
+   server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+   return;
+  }
+  var watchers = server.getChunkSource().chunkMap.getPlayers(ChunkPos.containing(worldPosition), false);
+  if (watchers.isEmpty()) return;
+  var packet = ClientboundBlockEntityDataPacket.create(this, (tile, registries) -> {
+   var tag = displayTag();
+   tag.putBoolean("panelOnly", true);
+   return tag;
+  });
+  for (var player : watchers) player.connection.send(packet);
+ }
  @Override public void onLoad(){super.onLoad();unloaded=false;if(level!=null&&level.isClientSide())CLIENTS.computeIfAbsent(level,k->Collections.newSetFromMap(new WeakHashMap<>())).add(this);else{dirty=true;coldVisualReset=true;registerOwner();com.neolena.essenceindustry.blueprint.BlueprintAutomation.loaded(this);}}
  @Override public void onChunkUnloaded(){com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);unloaded=true;running=false;if(level!=null){NuclearOwners.unregister(level,worldPosition);var set=CLIENTS.get(level);if(set!=null)set.remove(this);}super.onChunkUnloaded();}
  @Override public void setRemoved(){com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);unloaded=true;if(level!=null){NuclearOwners.unregister(level,worldPosition);var set=CLIENTS.get(level);if(set!=null)set.remove(this);}super.setRemoved();}

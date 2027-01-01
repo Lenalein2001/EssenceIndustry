@@ -6,11 +6,16 @@ import com.neolena.essenceindustry.seedcraft.*;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.*;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -20,6 +25,71 @@ import net.neoforged.neoforge.transfer.transaction.*;
 
 /** One durable timed batch per plant; held inputs and exact FE progress share transactions. */
 public final class FuelProcessorTile extends SeedCrafterTile implements NuclearHost {
+ private static final Map<Level, Set<FuelProcessorTile>> CLIENTS = new WeakHashMap<>();
+ private PanelReading clientPanel = new PanelReading(false, false, 0, 0, 5);
+ private PanelReading lastSentPanel;
+ private BlockPos lastPanelAnchor;
+ private Direction lastPanelFace;
+ private long nextPanelTick;
+
+ public static List<FuelProcessorTile> clientTiles(Level level) {
+  return List.copyOf(CLIENTS.getOrDefault(level, Set.of()));
+ }
+
+ public PanelReading panelReading() {
+  if (level != null && level.isClientSide()) return clientPanel;
+  boolean ready = formed();
+  return new PanelReading(ready, ready && running, progress(), energy.getAmountAsInt(), status());
+ }
+
+ // Initial chunk data and subsequent updates carry just the panel and assembled footprint.
+ @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+  var tag = new CompoundTag();
+  panelReading().write(tag);
+  var offset = layoutAnchor().subtract(worldPosition);
+  tag.putInt("ox", offset.getX());
+  tag.putInt("oy", offset.getY());
+  tag.putInt("oz", offset.getZ());
+  tag.putInt("face", facing().get2DDataValue());
+  return tag;
+ }
+
+ @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+  return ClientboundBlockEntityDataPacket.create(this);
+ }
+
+ @Override public void handleUpdateTag(ValueInput input) {
+  clientPanel = PanelReading.read(input);
+  var anchor = worldPosition.offset(input.getIntOr("ox", 0), input.getIntOr("oy", 0), input.getIntOr("oz", 0));
+  com.neolena.essenceindustry.blueprint.ControllerPlacement.set(this, anchor);
+  int face = input.getIntOr("face", getBlockState().getValue(FuelProcessorBlock.FACING).get2DDataValue());
+  com.neolena.essenceindustry.blueprint.ControllerPlacement.setFacing(this, Direction.from2DDataValue(face));
+ }
+
+ @Override public void onDataPacket(Connection connection, ValueInput input) {
+  handleUpdateTag(input);
+ }
+
+ private void syncPanel() {
+  if (!(level instanceof ServerLevel server) || server.getGameTime() < nextPanelTick) return;
+  nextPanelTick = server.getGameTime() + 5;
+  var reading = panelReading();
+  var anchor = layoutAnchor();
+  var face = facing();
+  if (reading.equals(lastSentPanel) && anchor.equals(lastPanelAnchor) && face == lastPanelFace) return;
+  lastSentPanel = reading;
+  lastPanelAnchor = anchor;
+  lastPanelFace = face;
+  server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+ }
+
+ private void removeClient() {
+  if (level != null && level.isClientSide()) {
+   var tiles = CLIENTS.get(level);
+   if (tiles != null) tiles.remove(this);
+  }
+ }
+
  private record Job(String product,List<ItemStack> inputs,List<ItemStack> outputs,int duration,int progress,int energy,int paid){
   private static final Codec<Job> CODEC=RecordCodecBuilder.create(i->i.group(Codec.STRING.fieldOf("product").forGetter(Job::product),ItemStack.CODEC.listOf().fieldOf("inputs").forGetter(Job::inputs),ItemStack.CODEC.listOf().fieldOf("outputs").forGetter(Job::outputs),Codec.intRange(1,12000).fieldOf("duration").forGetter(Job::duration),Codec.intRange(0,12000).fieldOf("progress").forGetter(Job::progress),Codec.intRange(1,1000000).fieldOf("energy").forGetter(Job::energy),Codec.intRange(0,1000000).fieldOf("paid").forGetter(Job::paid)).apply(i,Job::new));
   private Job next(int ticks){int progress=Math.min(duration,this.progress+ticks);return new Job(product,inputs,outputs,duration,progress,energy,(int)((long)energy*progress/duration));}
@@ -124,10 +194,20 @@ public final class FuelProcessorTile extends SeedCrafterTile implements NuclearH
  @Override public EnergyDirection energyDirection(String role){return EnergyDirection.INPUT;}
  @Override public EnergyHandler energyPort(String role){return role.equals("energy_out")&&formed()?energyInput:null;}
  private void registerOwner(){if(level instanceof ServerLevel)NuclearOwners.register(level,worldPosition,layout().minimum(layoutAnchor(),facing()),layout().maximum(layoutAnchor(),facing()));}
- @Override public void onLoad(){super.onLoad();com.neolena.essenceindustry.blueprint.BlueprintAutomation.loaded(this);invalidateValidation();lastStructureCheck=Long.MIN_VALUE;registerOwner();}
- @Override public void onChunkUnloaded(){invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);running=false;super.onChunkUnloaded();}
- @Override public void setRemoved(){invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);super.setRemoved();}
- public void structureTick(){if(structureDirty&&!isRemoved()&&available())validateStructure();}
+ @Override public void onLoad(){
+  super.onLoad();
+  if (level != null && level.isClientSide()) {
+   CLIENTS.computeIfAbsent(level, key -> Collections.newSetFromMap(new WeakHashMap<>())).add(this);
+   return;
+  }
+  com.neolena.essenceindustry.blueprint.BlueprintAutomation.loaded(this);invalidateValidation();lastStructureCheck=Long.MIN_VALUE;registerOwner();}
+ @Override public void onChunkUnloaded(){removeClient();invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);running=false;super.onChunkUnloaded();}
+ @Override public void setRemoved(){removeClient();invalidateValidation();com.neolena.essenceindustry.blueprint.BlueprintAutomation.unloaded(this);if(level!=null)NuclearOwners.unregister(level,worldPosition);super.setRemoved();}
+ public void structureTick(){
+  if (isRemoved()) return;
+  if (structureDirty && available()) validateStructure();
+  syncPanel();
+ }
  public boolean validationPending(){return validationPending;}
  private void invalidateValidation(){structureDirty=true;validationRevision++;validationPending=false;validationSearch=null;validationRetryAt=0;StructureValidationQueue.cancel(this);}
  public boolean validateStructure(){

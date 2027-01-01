@@ -12,7 +12,7 @@
     "R": "minecraft:redstone",
     "A": "minecraft:amethyst_shard",
     "S": "minecraft:smooth_stone",
-    "Q": "minecraft:quartz"
+    "Q": "essenceindustry:industrial_control_circuit"
   },
   "result": {
     "id": "essenceindustry:celestial_controller",

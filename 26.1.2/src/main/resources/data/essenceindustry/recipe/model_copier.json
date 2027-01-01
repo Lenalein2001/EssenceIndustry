@@ -9,14 +9,15 @@
   "pattern": [
     "IRI",
     "DBD",
-    "ICI"
+    "WCW"
   ],
   "key": {
     "I": "minecraft:iron_block",
     "R": "essenceindustry:industrial_control_circuit",
-    "D": "minecraft:diamond_block",
+    "D": "minecraft:diamond",
     "B": "hostilenetworks:blank_data_model",
-    "C": "minecraft:comparator"
+    "C": "minecraft:comparator",
+    "W": "essenceindustry:induction_winding"
   },
   "result": {
     "id": "essenceindustry:model_copier",

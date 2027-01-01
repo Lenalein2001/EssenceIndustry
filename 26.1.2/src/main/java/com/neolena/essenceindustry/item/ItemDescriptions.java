@@ -33,6 +33,7 @@ public final class ItemDescriptions {
             case "bulk_disk_manager", "celestial_controller", "rain_sensor" -> path;
             case "essence_pattern_manager" -> "pattern_manager";
             case "seed_library" -> "seed_library";
+            case "solar_panel", "advanced_solar_panel", "wind_turbine", "wind_blade", "photovoltaic_cell" -> path;
             case "enhanced_harvesting_pylon" -> "pylon";
             case "vitalizing_fertilizer" -> "fertilizer";
             case "block_accelerator", "block_accelerator_part" -> path;

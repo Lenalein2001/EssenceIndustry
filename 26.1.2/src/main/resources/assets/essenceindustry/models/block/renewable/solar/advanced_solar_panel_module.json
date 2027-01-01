@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/solar/module.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "aluminum": "essenceindustry:block/renewable/pv_aluminum",
+    "clamp": "essenceindustry:block/renewable/pv_clamp",
+    "frame": "essenceindustry:block/renewable/pv_graphite",
+    "glass": "essenceindustry:block/renewable/array",
+    "graphite": "essenceindustry:block/renewable/pv_graphite",
+    "seal": "essenceindustry:block/renewable/pv_seal",
+    "terminal": "essenceindustry:block/renewable/pv_terminal",
+    "particle": "essenceindustry:block/renewable/pv_graphite"
+  }
+}

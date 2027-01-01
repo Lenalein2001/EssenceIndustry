@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,generating=false": {
+      "model": "essenceindustry:block/renewable/wind_turbine",
+      "y": 0
+    },
+    "facing=east,generating=false": {
+      "model": "essenceindustry:block/renewable/wind_turbine",
+      "y": 90
+    },
+    "facing=south,generating=false": {
+      "model": "essenceindustry:block/renewable/wind_turbine",
+      "y": 180
+    },
+    "facing=west,generating=false": {
+      "model": "essenceindustry:block/renewable/wind_turbine",
+      "y": 270
+    },
+    "facing=north,generating=true": {
+      "model": "essenceindustry:block/renewable/wind_turbine_on",
+      "y": 0
+    },
+    "facing=east,generating=true": {
+      "model": "essenceindustry:block/renewable/wind_turbine_on",
+      "y": 90
+    },
+    "facing=south,generating=true": {
+      "model": "essenceindustry:block/renewable/wind_turbine_on",
+      "y": 180
+    },
+    "facing=west,generating=true": {
+      "model": "essenceindustry:block/renewable/wind_turbine_on",
+      "y": 270
+    }
+  }
+}

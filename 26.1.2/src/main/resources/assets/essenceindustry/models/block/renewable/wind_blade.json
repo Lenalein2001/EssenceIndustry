@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/wind_blade.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "bearing": "essenceindustry:block/renewable/tower_bearing",
+    "dark": "essenceindustry:block/renewable/tower_dark",
+    "enamel": "essenceindustry:block/renewable/tower_enamel",
+    "marking": "essenceindustry:block/renewable/tower_marking",
+    "metal": "essenceindustry:block/renewable/tower_metal",
+    "particle": "essenceindustry:block/renewable/tower_enamel"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        178,
+        -37
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        -37
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ],
+      "translation": [
+        0,
+        0,
+        -0.65
+      ]
+    }
+  },
+  "gui_light": "front"
+}

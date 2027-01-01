@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:seeds",
+    "#minecraft:villager_plantable_seeds",
+    { "id": "#productivefarming:external_seeds", "required": false },
+    { "id": "#dynamictrees:seeds", "required": false },
+    "minecraft:cocoa_beans",
+    "minecraft:nether_wart",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries"
+  ]
+}

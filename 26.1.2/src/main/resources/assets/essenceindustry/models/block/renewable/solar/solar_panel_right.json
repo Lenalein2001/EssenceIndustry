@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/solar/right.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "clamp": "essenceindustry:block/renewable/pv_clamp",
+    "frame": "essenceindustry:block/renewable/pv_frame",
+    "particle": "essenceindustry:block/renewable/pv_graphite"
+  }
+}

@@ -9,12 +9,48 @@ final class NuclearShapes {
  private static final Map<String,VoxelShape> BASE=new HashMap<>();
  private static final Map<BlockState,VoxelShape> CACHE=new java.util.concurrent.ConcurrentHashMap<>();
  static {
+  // The belt runs along local X. The raised guards follow its front and rear edges.
+  var belt=union(new double[][]{
+      {0,0,0,16,4.8,16}, {0,4.8,2,16,7.2,14},
+      {0,4.8,0,16,9,2}, {0,4.8,14,16,9,16}});
+  for (int mask=0; mask<4; mask++) {
+   var bed=belt;
+   for (int end=0; end<2; end++) {
+    if ((mask & (1<<end))!=0) continue;
+    double x=end==0?2.12:11.64;
+    bed=Shapes.or(bed,Block.box(x,9,.34,x+2.24,14.36,1.82),
+        Block.box(x,9,14.18,x+2.24,14.36,15.66), Block.box(x,14.36,.34,x+2.24,16,15.66));
+   }
+   BASE.put("fabrication_bed_"+mask,bed);
+  }
+  BASE.put("fabrication_head", union(new double[][]{
+      {.5,14,.5,15.5,16,15.5}, {3,11,3,13,14,13},
+      {1,3.16,1,3,14,3}, {13,3.16,1,15,14,3},
+      {1,3.16,13,3,14,15}, {13,3.16,13,15,14,15},
+      {3.5,9,3.5,12.5,11,12.5}, {5.5,3.16,5.5,10.5,9,10.5},
+      {.93,1.98,.93,15.07,3.16,15.07}, {3.5,0,3.5,12.5,1.98,12.5}}));
+  BASE.put("actuator", union(new double[][]{
+      {0,0,0,16,16,16}, {3,16,3,13,21,13}, {5,21,5,11,23,11}}));
+  // Only terminal sections have flanges. Never create an invisible flange mid-stack.
+  for (int mask=0; mask<4; mask++) {
+   double lo=(mask&1)==0?0:2, hi=(mask&2)==0?16:14;
+   VoxelShape rotor=union(new double[][]{
+       {4.47,lo,3.67,11.53,hi,12.33}, {3.78,7.25,3.78,12.22,8.75,12.22}});
+   VoxelShape vessel=union(new double[][]{
+       {3.15,lo,3.15,12.85,hi,12.85}, {2.63,3,2.63,13.37,3.82,13.37},
+       {2.63,12,2.63,13.37,12.82,13.37}, {6.41,4,2.54,9.59,12,13.46}});
+   if (lo>0) {
+    rotor=Shapes.or(rotor,Block.box(3,0,3,13,2,13));
+    vessel=Shapes.or(vessel,Block.box(2,0,2,14,2,14));
+   }
+   if (hi<16) {
+    rotor=Shapes.or(rotor,Block.box(3.35,14,3.35,12.65,15,12.65),Block.box(4.65,15,4.65,11.35,16,11.35));
+    vessel=Shapes.or(vessel,Block.box(2.3,14,2.3,13.7,15,13.7),Block.box(3.8,15,3.8,12.2,16,12.2));
+   }
+   BASE.put("centrifuge_"+mask,rotor);
+   BASE.put("treatment_vessel_"+mask,vessel);
+  }
   BASE.put("fuel_assembly", union(new double[][]{{2,0,2,3,16,3},{2,0,13,3,16,14},{13,0,2,14,16,3},{13,0,13,14,16,14},{4,0,4,6.5,16,6.5},{4,0,9.5,6.5,16,12.0},{9.5,0,4,12.0,16,6.5},{9.5,0,9.5,12.0,16,12.0},{3,4,2,13,5,3},{3,4,13,13,5,14},{2,4,3,3,5,13},{13,4,3,14,5,13},{3,12,2,13,13,3},{3,12,13,13,13,14},{2,12,3,3,13,13},{13,12,3,14,13,13},{3,0,3,3.5,16,3.5},{12,0,3,12.5,16,3.5},{3,0,12,3.5,16,12.5},{12,0,12,12.5,16,12.5}}));
-  BASE.put("centrifuge", union(new double[][]{{3,0,3,13,2,13},{5,2,5,11,14,11},{4,4,4,12,5,12},{4,11,4,12,12,12},{6,14,6,10,16,10}}));
-  BASE.put("treatment_vessel", union(new double[][]{{2,0,2,14,2,14},{3,2,3,13,14,13},{2,7,2,14,8,14},{2,14,2,14,16,14},{6,5,2.5,10,10,3}}));
-  BASE.put("fabrication_bed", union(new double[][]{{0,0,0,16,5,16},{1,5,2,15,6,14},{2,6,3,14,7,13},{0,5,0,2,9,16},{14,5,0,16,9,16}}));
-  BASE.put("fabrication_head", union(new double[][]{{2,12,2,14,16,14},{2,0,2,4,12,4},{12,0,12,14,12,14},{7,6,7,9,12,9},{4,4,4,12,6,12},{6,0,6,10,2,10}}));
-  BASE.put("actuator", union(new double[][]{{0,0,0,16,16,16},{3,16,3,13,21,13},{5,21,5,11,23,11},{4,17,2.5,6,19,3}}));
   BASE.put("turbine_bearing", union(new double[][]{{0,0,3,16,16,15},{1,1,2,15,15,3},{3,3,1,13,13,2},{6.789692704310182,5.8125,0,9.210307295689818,6.125,1},{6.346405430584631,6.125,0,9.653594569415368,6.4375,1},{6.048438125500501,6.4375,0,9.9515618744995,6.75,1},{5.834936490538903,6.75,0,10.165063509461097,7.0625,1},{5.682437972782605,7.0625,0,10.317562027217395,7.375,1},{5.5793854086203645,7.375,0,10.420614591379636,7.6875,1},{5.519608145876946,7.6875,0,10.480391854123054,8.0,1},{5.519608145876946,8.0,0,10.480391854123054,8.3125,1},{5.5793854086203645,8.3125,0,10.420614591379636,8.625,1},{5.682437972782605,8.625,0,10.317562027217395,8.9375,1},{5.834936490538903,8.9375,0,10.165063509461097,9.25,1},{6.048438125500501,9.25,0,9.9515618744995,9.5625,1},{6.346405430584631,9.5625,0,9.653594569415368,9.875,1},{6.789692704310182,9.875,0,9.210307295689818,10.1875,1},{5.5,5.5,0,10.5,10.5,1}}));
   BASE.put("turbine_condenser", union(new double[][]{{0,1,1,16,13,15},{1,3,0,15,11,16},{0,13,0,16,16,16}}));
   BASE.put("turbine_foot", union(new double[][]{{0,0,0,16,3,16},{1,3,1,15,8,15},{3,8,3,13,16,13}}));
@@ -23,5 +59,32 @@ final class NuclearShapes {
   BASE.put("turbine_blade", union(new double[][]{{6.789692704310182,5.8125,0,9.210307295689818,6.125,16},{6.346405430584631,6.125,0,9.653594569415368,6.4375,16},{6.048438125500501,6.4375,0,9.9515618744995,6.75,16},{5.834936490538903,6.75,0,10.165063509461097,7.0625,16},{5.682437972782605,7.0625,0,10.317562027217395,7.375,16},{5.5793854086203645,7.375,0,10.420614591379636,7.6875,16},{5.519608145876946,7.6875,0,10.480391854123054,8.0,16},{5.519608145876946,8.0,0,10.480391854123054,8.3125,16},{5.5793854086203645,8.3125,0,10.420614591379636,8.625,16},{5.682437972782605,8.625,0,10.317562027217395,8.9375,16},{5.834936490538903,8.9375,0,10.165063509461097,9.25,16},{6.048438125500501,9.25,0,9.9515618744995,9.5625,16},{6.346405430584631,9.5625,0,9.653594569415368,9.875,16},{6.789692704310182,9.875,0,9.210307295689818,10.1875,16},{6.5476312451722185,5.375,6.5,9.45236875482778,5.75,9.5},{6.015686516701557,5.75,6.5,9.984313483298443,6.125,9.5},{5.6581257506006,6.125,6.5,10.3418742493994,6.5,9.5},{5.401923788646684,6.5,6.5,10.598076211353316,6.875,9.5},{5.218925567339126,6.875,6.5,10.781074432660873,7.25,9.5},{5.095262490344437,7.25,6.5,10.904737509655563,7.625,9.5},{5.023529775052335,7.625,6.5,10.976470224947665,8.0,9.5},{5.023529775052335,8.0,6.5,10.976470224947665,8.375,9.5},{5.095262490344437,8.375,6.5,10.904737509655563,8.75,9.5},{5.218925567339126,8.75,6.5,10.781074432660873,9.125,9.5},{5.401923788646684,9.125,6.5,10.598076211353316,9.5,9.5},{5.6581257506006,9.5,6.5,10.3418742493994,9.875,9.5},{6.015686516701557,9.875,6.5,9.984313483298443,10.25,9.5},{6.5476312451722185,10.25,6.5,9.45236875482778,10.625,9.5},{1,7,7,15,9,9},{7,1,7,9,15,9}}));
  }
  private static VoxelShape union(double[][] boxes){VoxelShape out=Shapes.empty();for(var b:boxes)out=Shapes.or(out,Block.box(b[0],b[1],b[2],b[3],b[4],b[5]));return out.optimize();}
- static VoxelShape get(String kind,BlockState state){if(!BASE.containsKey(kind))return null;return CACHE.computeIfAbsent(state,s->{var source=BASE.get(kind);boolean vertical=s.hasProperty(SteamTurbine.Part.VERTICAL)&&s.getValue(SteamTurbine.Part.VERTICAL)&&Set.of("turbine_shaft","turbine_blade","turbine_bearing").contains(kind);int turns=switch(NuclearPart.facing(s)){case EAST->1;case SOUTH->2;case WEST->3;default->0;};VoxelShape out=Shapes.empty();for(var b:source.toAabbs()){double x0=b.minX,y0=b.minY,z0=b.minZ,x1=b.maxX,y1=b.maxY,z1=b.maxZ;if(vertical){double a=y0,c=y1;y0=1-z1;y1=1-z0;z0=a;z1=c;}for(int i=0;i<turns;i++){double a=x0,c=x1;x0=1-z1;x1=1-z0;z0=a;z1=c;}out=Shapes.or(out,Shapes.box(x0,y0,z0,x1,y1,z1));}return out.optimize();});}
+ static VoxelShape get(String kind,BlockState state){
+  var cached=CACHE.get(state);
+  if (cached!=null) return cached;
+  String key=kind;
+  if (kind.equals("fabrication_bed")) {
+   int mask=(state.getValue(NuclearPart.LEFT)?1:0) | (state.getValue(NuclearPart.RIGHT)?2:0);
+   key=kind+"_"+mask;
+  } else if (kind.equals("centrifuge") || kind.equals("treatment_vessel")) {
+   int mask=(state.getValue(NuclearPart.BOTTOM)?1:0) | (state.getValue(NuclearPart.TOP)?2:0);
+   key=kind+"_"+mask;
+  }
+  var source=BASE.get(key);
+  if (source==null) return null;
+  return CACHE.computeIfAbsent(state,s->{
+   boolean vertical=s.hasProperty(SteamTurbine.Part.VERTICAL)&&s.getValue(SteamTurbine.Part.VERTICAL)
+       && Set.of("turbine_shaft","turbine_blade","turbine_bearing").contains(kind);
+   int turns=switch(NuclearPart.facing(s)){case EAST->1;case SOUTH->2;case WEST->3;default->0;};
+   if (!vertical && turns==0) return source;
+   VoxelShape out=Shapes.empty();
+   for(var b:source.toAabbs()){
+    double x0=b.minX,y0=b.minY,z0=b.minZ,x1=b.maxX,y1=b.maxY,z1=b.maxZ;
+    if(vertical){double a=y0,c=y1;y0=1-z1;y1=1-z0;z0=a;z1=c;}
+    for(int i=0;i<turns;i++){double a=x0,c=x1;x0=1-z1;x1=1-z0;z0=a;z1=c;}
+    out=Shapes.or(out,Shapes.box(x0,y0,z0,x1,y1,z1));
+   }
+   return out.optimize();
+  });
+ }
 }

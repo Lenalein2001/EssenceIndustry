@@ -1,0 +1,440 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_module",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_left",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_left",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_right",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_right",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "front": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/front",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "front": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_front",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "back": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/back",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "back": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_back",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "generating": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/running",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "generating": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/idle",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_module",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "front": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/front",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "front": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_front",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "back": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "back": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "generating": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/running",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "generating": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/idle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_module",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "front": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/front",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "front": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_front",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "back": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "back": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "generating": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/running",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "generating": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/idle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_module",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/solar_panel_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "front": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/front",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "front": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_front",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "back": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "back": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/join_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "generating": "true"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/running",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "generating": "false"
+      },
+      "apply": {
+        "model": "essenceindustry:block/renewable/solar/idle",
+        "y": 270
+      }
+    }
+  ]
+}

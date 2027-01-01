@@ -12,7 +12,9 @@ The current source was compiled against these locally installed API jars. Obtain
 - `Placebo-26.1.2-10.0.2.jar`
 - `appliedenergistics2-26.1.13-beta.jar`
 - `enderio-9.0.6-alpha.jar`
+- `ftb-chunks-neoforge-26.1.2.9.jar`
 - `ftb-industrial-contraptions-26.1.2.20.jar`
+- `ftb-library-neoforge-26.1.2.11.jar`
 - `geckolib-neoforge-26.1.2-5.5.2.jar`
 - `guideme-26.1.16-beta.jar`
 - `jei-26.1.2-neoforge-29.47.0.111.jar`

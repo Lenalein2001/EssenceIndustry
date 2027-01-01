@@ -101,7 +101,7 @@ Interior processing vessel for the Fuel Reprocessor. See its Field Guide layer p
 
 ## Fuel Plant Conveyor Bed
 
-Connected conveyor section for the Fuel Fabricator.
+One craft makes all five sections of a Fuel Fabricator conveyor. Set the sections side by side under the fabrication head.
 
 <Recipe id="essenceindustry:reactor_fabrication_bed" />
 

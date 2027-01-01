@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "essenceindustry:models/block/renewable/wind_turbine_on.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": false,
+  "textures": {
+    "bearing": "essenceindustry:block/renewable/tower_bearing",
+    "copper": "essenceindustry:block/renewable/tower_copper",
+    "dark": "essenceindustry:block/renewable/tower_dark",
+    "enamel": "essenceindustry:block/renewable/tower_enamel",
+    "gasket": "essenceindustry:block/renewable/tower_gasket",
+    "marking": "essenceindustry:block/renewable/tower_marking",
+    "metal": "essenceindustry:block/renewable/tower_metal",
+    "particle": "essenceindustry:block/renewable/tower_enamel",
+    "rim": "essenceindustry:block/renewable/tower_rim",
+    "signal": "essenceindustry:block/renewable/tower_signal"
+  }
+}

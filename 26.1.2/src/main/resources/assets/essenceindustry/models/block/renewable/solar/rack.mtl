@@ -1,0 +1,27 @@
+newmtl aluminum
+Kd 1 1 1
+map_Kd aluminum
+newmtl graphite
+Kd 1 1 1
+map_Kd graphite
+newmtl frame
+Kd 1 1 1
+map_Kd frame
+newmtl clamp
+Kd 1 1 1
+map_Kd clamp
+newmtl seal
+Kd 1 1 1
+map_Kd seal
+newmtl live
+Kd 1 1 1
+map_Kd live
+newmtl idle
+Kd 1 1 1
+map_Kd idle
+newmtl terminal
+Kd 1 1 1
+map_Kd terminal
+newmtl glass
+Kd 1 1 1
+map_Kd glass

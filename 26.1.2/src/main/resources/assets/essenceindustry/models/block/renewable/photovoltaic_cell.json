@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "essenceindustry:block/renewable/photovoltaic_cell"
+  }
+}
