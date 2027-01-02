@@ -1,24 +1,25 @@
 # 0.9.16
 
-Wireless power now connects machines across dimensions, with optional energy storage and inventory charging.
+Wireless FE networks now connect loaded machines across dimensions.
 
 ## Before you update
 
-- Back up your world and install the same JAR on the server and every client.
-- Use Minecraft 26.1.2, Java 25 and NeoForge 26.1.2.126 or later in the 26.1.2 series. Keep GuideME 26.1.15-beta or later, Mystical Agriculture 9.x and Cucumber Library installed.
-- Keep experimental saves on their experimental build. This release excludes the orbital station, orbital weapons, Antimatter and Dark Energy reactors.
+- Install 0.9.16 on the server and all clients. Keep experimental worlds on their experimental build.
 
 ## Added
 
-- Place a Collector against a power source and a Supplier against a machine. They find energy connections on all six sides and share a private Home network. Both ends need to stay loaded.
-- Craft a Supplier or Collector by itself to switch between the two. Set priorities, transfer limits and redstone behavior on each node.
-- Use a Wireless Power Controller to manage access, transfer ownership, check usage and charge your gear. Keep a Controller loaded for charging. Machines get power first.
-- Add Wireless Power Storage for 1 billion FE of reserve capacity per loaded block. Stored energy stays with the network when you move the block.
-- Players can own 10 networks by default, including Home. Joining another player’s network doesn’t use a slot. Server owners can change `maxNetworksPerPlayer` in `config/essenceindustry-wireless-server.toml`. Lowering the limit keeps existing networks.
+- Collectors pull FE from adjacent sources. Suppliers feed machines. Both detect connections on all six faces and support priorities, per-tick limits and redstone control.
+- Controllers manage access, ownership, live statistics and inventory charging. The server checks permissions and powers machines before player equipment.
+- Each loaded Storage block adds 1 billion FE of reserve capacity. Energy belongs to the network and survives block removal or reassignment.
+- `maxNetworksPerPlayer` defaults to 10 in `config/essenceindustry-wireless-server.toml`. The server enforces the limit on creation and ownership transfers. Shared memberships don’t count.
+- The server caches FE connections, backs off idle machines and groups small refills when reserves cover demand. Under shortage, equal-priority receivers take turns.
+- Network balances and permissions persist across restarts. Nodes detach on chunk unload and rejoin their saved network on load.
 
 ## Changed
 
-- With Productive Farming installed, eligible crops on Vitalized Farmland and seeds from the Crop Simulator get a second chance to improve a trait when the first roll misses.
+- Eligible Productive Farming crops on Vitalized Farmland and in the Crop Simulator retry one missed trait increase.
+
+In ATM 11, 12 simulated players with separate networks, 1,536 nodes and wireless charging held 20 TPS through 48 chunk reloads. Timed wireless work averaged 0.30 ms per tick during chunk cycling.
 
 # 0.9.15
 
