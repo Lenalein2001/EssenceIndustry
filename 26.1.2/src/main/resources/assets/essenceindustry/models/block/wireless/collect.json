@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "essenceindustry:block/wireless/housing",
+    "collect_flow": "essenceindustry:block/wireless/collect_flow",
+    "collect_socket": "essenceindustry:block/wireless/collect_socket"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        5.0,
+        0
+      ],
+      "to": [
+        11.0,
+        11.0,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#collect_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#collect_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "rotation": 180
+        },
+        "east": {
+          "texture": "#collect_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "rotation": 270
+        },
+        "west": {
+          "texture": "#collect_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#collect_socket",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "cullface": "north"
+        }
+      },
+      "light_emission": 7
+    }
+  ]
+}

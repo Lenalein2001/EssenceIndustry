@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IWI",
+    "RNR",
+    "IWI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "essenceindustry:wireless_power_node",
+    "W": "essenceindustry:induction_winding",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "essenceindustry:wireless_power_storage",
+    "count": 1
+  }
+}

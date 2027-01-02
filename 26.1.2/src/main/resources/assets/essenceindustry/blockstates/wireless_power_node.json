@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply_body"
+      }
+    },
+    {
+      "when": {
+        "north": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect"
+      }
+    },
+    {
+      "when": {
+        "north": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply"
+      }
+    },
+    {
+      "when": {
+        "east": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "collect"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/collect",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "supply"
+      },
+      "apply": {
+        "model": "essenceindustry:block/wireless/supply",
+        "x": 90
+      }
+    }
+  ]
+}

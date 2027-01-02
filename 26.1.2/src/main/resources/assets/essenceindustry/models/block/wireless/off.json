@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "essenceindustry:block/wireless/housing",
+    "cover": "essenceindustry:block/wireless/cover",
+    "steel": "essenceindustry:block/wireless/steel"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        5.0,
+        4
+      ],
+      "to": [
+        11.0,
+        11.0,
+        4.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            12,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            12,
+            1.0
+          ],
+          "rotation": 180
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            12,
+            1.0
+          ],
+          "rotation": 270
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            0,
+            0,
+            12,
+            1.0
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#cover",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ]
+        }
+      },
+      "light_emission": 5
+    }
+  ]
+}

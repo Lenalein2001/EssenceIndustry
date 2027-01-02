@@ -13,6 +13,7 @@ Build larger processing systems, prepare reactor fuel, and power your machinery.
 ## Early power
 
 - [Use solar panels and wind turbines](renewables.md)
+- [Send power across dimensions](wireless_power.md)
 - [Build a seed workshop](workshop.md)
 
 ## Nuclear power

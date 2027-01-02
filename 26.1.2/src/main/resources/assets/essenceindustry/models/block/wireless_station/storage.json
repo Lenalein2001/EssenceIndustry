@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "essenceindustry:block/wireless_station/storage_side",
+    "top": "essenceindustry:block/wireless_station/storage_top",
+    "bottom": "essenceindustry:block/wireless_station/base"
+  }
+}

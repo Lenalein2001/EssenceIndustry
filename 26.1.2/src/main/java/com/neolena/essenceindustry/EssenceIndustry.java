@@ -36,6 +36,8 @@ public final class EssenceIndustry {
         com.neolena.essenceindustry.weather.WeatherUtilities.register(modBus);
         com.neolena.essenceindustry.library.SeedLibrary.register(modBus);
         com.neolena.essenceindustry.renewable.Renewables.register(modBus);
+        com.neolena.essenceindustry.wireless.Wireless.register(modBus);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, com.neolena.essenceindustry.wireless.WirelessConfig.SPEC, MOD_ID+"-wireless-server.toml");
         VitalizedFarmlands.register(modBus);
         ItemDescriptions.register();
         com.neolena.essenceindustry.item.IndustrialComponents.register(modBus);

@@ -21,7 +21,7 @@ public final class IndustryOrdering {
     static {
         String catalog = """
                 field_guide multiblock_planner quantum_builder
-                photovoltaic_cell solar_panel advanced_solar_panel wind_blade wind_turbine
+                photovoltaic_cell solar_panel advanced_solar_panel wind_blade wind_turbine wireless_power_collector wireless_power_node wireless_power_controller wireless_power_storage
                 induction_winding industrial_control_circuit superconducting_winding field_control_processor
                 seed_library seed_crafter enhanced_harvesting_pylon crop_simulator crop_speed_upgrade crop_yield_upgrade
                 essence_converter essence_pattern_manager bulk_cell bulk_disk_manager quantum_wireless_booster

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "ENE",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "essenceindustry:wireless_power_node",
+    "C": "essenceindustry:industrial_control_circuit",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "essenceindustry:wireless_power_controller",
+    "count": 1
+  }
+}

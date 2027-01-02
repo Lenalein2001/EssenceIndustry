@@ -24,6 +24,7 @@ public final class ItemDescriptions {
             case "tokamak_injector", "stellarator_injector" -> "fusion_injector";
             case "tokamak_igniter", "stellarator_igniter" -> "fusion_igniter";
             case "field_guide" -> "field_guide";
+            case "wireless_power_node", "wireless_power_collector", "wireless_power_controller", "wireless_power_storage" -> path;
             case "industrial_control_circuit", "induction_winding" -> path;
             case "processing_array", "array_casing", "array_glass", "array_rack", "array_pattern_hatch", "array_output_port" -> path;
             case "quantum_alloy", "quantum_circuit", "quantum_module_chassis", "quantum_core" -> path;

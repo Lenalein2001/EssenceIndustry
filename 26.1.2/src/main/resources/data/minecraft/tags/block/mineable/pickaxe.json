@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    "essenceindustry:wireless_power_node",
+    "essenceindustry:wireless_power_collector",
+    "essenceindustry:wireless_power_controller",
+    "essenceindustry:wireless_power_storage",
     "essenceindustry:solar_panel",
     "essenceindustry:advanced_solar_panel",
     "essenceindustry:wind_turbine",

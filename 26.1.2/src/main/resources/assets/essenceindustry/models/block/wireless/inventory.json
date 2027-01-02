@@ -1,0 +1,162 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "essenceindustry:block/wireless/housing",
+    "supply_body": "essenceindustry:block/wireless/supply_body",
+    "supply_flow": "essenceindustry:block/wireless/supply_flow",
+    "supply_socket": "essenceindustry:block/wireless/supply_socket"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#supply_body",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "light_emission": 3
+    },
+    {
+      "from": [
+        5.0,
+        0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        4,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#supply_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "rotation": 180
+        },
+        "south": {
+          "texture": "#supply_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ],
+          "rotation": 180
+        },
+        "east": {
+          "texture": "#supply_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#supply_flow",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#supply_socket",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "rotation": 180
+        }
+      },
+      "light_emission": 7
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    }
+  }
+}

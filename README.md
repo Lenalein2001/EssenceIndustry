@@ -16,6 +16,12 @@ Integration API jars are compile-only dependencies and are not redistributed her
 
 The jar is written to `26.1.2/build/libs/`. Install GuideME 26.1.15-beta or later, Mystical Agriculture 9.x and Cucumber alongside it; other integrations require their respective mods.
 
+## Wireless power
+
+Place a Collector on an energy source and a Supplier on a machine. Your first blocks join Home automatically. Open the Field Guide for recipes, cross-dimensional connections, Storage and the Controller.
+
+The server setting `maxNetworksPerPlayer` in `config/essenceindustry-wireless-server.toml` defaults to 10 and accepts 1 through 512. Home counts toward the limit. Membership in other players’ networks is free. Lowering the limit preserves all existing networks. Players at or above the limit can still use them and transfer them away, but they can’t create or receive another network until they have room.
+
 ## Compatibility
 
 Runtime migration aliases and conversion recipes preserve existing worlds. They are active compatibility code, not abandoned prototypes.

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essenceindustry:wireless_power_node"
+  ],
+  "result": {
+    "id": "essenceindustry:wireless_power_collector"
+  }
+}

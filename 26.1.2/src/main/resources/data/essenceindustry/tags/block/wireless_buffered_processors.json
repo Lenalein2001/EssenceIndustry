@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "energizedpower:powered_furnace", "required": false },
+    { "id": "ironfurnaces:iron_furnace", "required": false },
+    { "id": "oritech:pulverizer", "required": false }
+  ]
+}
