@@ -1,3 +1,25 @@
+# 0.9.16
+
+Wireless power now connects machines across dimensions, with optional energy storage and inventory charging.
+
+## Before you update
+
+- Back up your world and install the same JAR on the server and every client.
+- Use Minecraft 26.1.2, Java 25 and NeoForge 26.1.2.126 or later in the 26.1.2 series. Keep GuideME 26.1.15-beta or later, Mystical Agriculture 9.x and Cucumber Library installed.
+- Keep experimental saves on their experimental build. This release excludes the orbital station, orbital weapons, Antimatter and Dark Energy reactors.
+
+## Added
+
+- Place a Collector against a power source and a Supplier against a machine. They find energy connections on all six sides and share a private Home network. Both ends need to stay loaded.
+- Craft a Supplier or Collector by itself to switch between the two. Set priorities, transfer limits and redstone behavior on each node.
+- Use a Wireless Power Controller to manage access, transfer ownership, check usage and charge your gear. Keep a Controller loaded for charging. Machines get power first.
+- Add Wireless Power Storage for 1 billion FE of reserve capacity per loaded block. Stored energy stays with the network when you move the block.
+- Players can own 10 networks by default, including Home. Joining another player’s network doesn’t use a slot. Server owners can change `maxNetworksPerPlayer` in `config/essenceindustry-wireless-server.toml`. Lowering the limit keeps existing networks.
+
+## Changed
+
+- With Productive Farming installed, eligible crops on Vitalized Farmland and seeds from the Crop Simulator get a second chance to improve a trait when the first roll misses.
+
 # 0.9.15
 
 Essence & Industry 0.9.15 adds solar and wind power, brings the Tokamak and Stellarator to the stable release, and puts live readings on reactor and fuel plant controllers. Tested with All the Mods 11 (ATM 11) 1.0.0.
