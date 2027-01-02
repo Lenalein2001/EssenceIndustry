@@ -9,7 +9,11 @@ public final class SimulationGenetics {
   static ItemStack offspring(ItemStack parent,BlockState crop,RandomSource random){
    if(!cy.jdkdigital.productivefarming.util.ExternalCropStats.isEnabled() || !cy.jdkdigital.productivefarming.util.ExternalCropStats.isEligible(crop))return parent;
    var before=cy.jdkdigital.productivefarming.util.ExternalCropStats.fromSeedStack(parent);
-   var stat=cy.jdkdigital.productivefarming.util.TraitsHelper.rollIncreasedStat(random,parent.typeHolder());if(stat==null)return parent;
+   // Simulated crops skip the field maturity event. Give every sample its one
+   // retry here, including when a Vitalized Farmland catalyst is installed.
+   var stat=cy.jdkdigital.productivefarming.util.TraitsHelper.rollIncreasedStat(random,parent.typeHolder());
+   if(stat==null)stat=cy.jdkdigital.productivefarming.util.TraitsHelper.rollIncreasedStat(random,parent.typeHolder());
+   if(stat==null)return parent;
    int current=switch(stat){case "growth"->before.growth();case "yield"->before.yield();case "resistance"->before.resistance();default->before.mutability();};
    if(current>=cy.jdkdigital.productivefarming.util.TraitsHelper.getMaxValue(stat))return parent;
    var after=before.increase(stat);if(after.equals(before))return parent;
